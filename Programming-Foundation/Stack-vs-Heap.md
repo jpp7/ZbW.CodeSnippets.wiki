@@ -10,7 +10,7 @@ Der Stack ist ein Speicherbereich für:
 **Eigenschaften:**
 - Wird automatisch verwaltet (LIFO: Last In, First Out)
 - Sehr schnell
-- Begrenzte Größe
+- Begrenzte Grösse
 - Lebensdauer: so lange die Methode aktiv ist
 
 ---
@@ -23,7 +23,7 @@ Der Heap ist ein Speicherbereich für:
 
 **Eigenschaften:**
 - Wird vom Garbage Collector verwaltet
-- Größer als der Stack
+- Grösser als der Stack
 - Etwas langsamer
 - Lebensdauer: solange eine Referenz darauf existiert
 
@@ -37,7 +37,7 @@ Der Heap ist ein Speicherbereich für:
 | Typen             | Werttypen, lokale Variablen | Referenztypen                |
 | Lebensdauer       | Kurz (Methodendauer)       | Lang (bis Garbage Collector) |
 | Zugriff           | Sehr schnell               | Etwas langsamer              |
-| Speichergröße     | Begrenzt                   | Gross                         |
+| Speichergrösse     | Begrenzt                   | Gross                         |
 
 ---
 
