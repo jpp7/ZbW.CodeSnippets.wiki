@@ -87,8 +87,8 @@ flowchart LR
 flowchart LR
   style R fill:#fff
   K7[7] -->|h1=1| idx1[(Slot 1)]
-  idx1 --belegt--> step
-  step[step = h2(7)=3] --> idx2[(Slot 4)]
+  idx1 --belegt--> step[step h2 7 3]
+  step --> idx2[(Slot 4)]
 ```
 
 ---
