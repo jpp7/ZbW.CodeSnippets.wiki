@@ -56,7 +56,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  subgraph Bucket‑Array
+  subgraph Bucket-Array
     B0[(0)]
     B1[(1)]
     B2[(2)]
@@ -64,8 +64,8 @@ flowchart LR
   K42[42] -->|hash=2| B2
   K19[19] -->|hash=2| B2
   B2 --> LL{{Linked List}}
-  LL --> N1[(42 :"A")]
-  LL --> N2[(19 :"B")]
+  LL --> N1[(42: A)]
+  LL --> N2[(19: B)]
 ```
 
 ### 4.2 Lineares Sondieren (Open Addressing)
