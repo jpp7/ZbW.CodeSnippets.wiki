@@ -8,4 +8,4 @@ Sidebar
 - [Stack und Heap einfach erklört](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Stack-Heap-einfach-erklärt)
 - [Stack vs Heap](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Stack-vs-Heap)
 - [Action Explanation](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Action-Explanation)
-- [Hash‑Tabellen – Prinzipien und Implementierung](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Hashtable-Prinzippien.md)
+- [Hash‑Tabellen – Prinzipien und Implementierung](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Hashtable-Prinzippien)
