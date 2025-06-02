@@ -1,43 +1,65 @@
 # Stack vs. Heap in C#
 
+
 ## 🧱 Stack
 
-Der Stack ist ein Speicherbereich für:
-- Werttypen (z. B. `int`, `double`, `bool`, `struct`)
-- Lokale Variablen
-- Funktionsaufrufe (Call Stack)
+**Definition:**  
+Der Stack ist ein Speicherbereich, der als temporärer Speicher für einen Ausführungs-Thread dient.
 
-**Eigenschaften:**
-- Wird automatisch verwaltet (LIFO: Last In, First Out)
-- Sehr schnell
-- Begrenzte Grösse
-- Lebensdauer: so lange die Methode aktiv ist
+**Verwendung:**  
+Speichert lokale Variablen, Funktionsparameter und Rücksprungadressen.
+
+**Verwaltung:**  
+Automatisch – Speicher wird beim Funktionsaufruf reserviert und beim Verlassen der Funktion freigegeben.
+
+**Struktur:**  
+LIFO (Last-In, First-Out); der zuletzt reservierte Block wird zuerst freigegeben.
+
+**Vorteile:**
+- Schnelle Speicherzuweisung und -freigabe
+- Geringer Verwaltungsaufwand
+
+**Nachteile:**
+- Begrenzte Grösse → Gefahr von *Stack Overflow*
+- Nicht geeignet für grosse oder dynamisch benötigte Speicherbereiche
 
 ---
 
-## 📦 Heap
+## 🗄️ Heap
 
-Der Heap ist ein Speicherbereich für:
-- Referenztypen (z. B. `class`, `string`, `object`, Arrays)
-- Dynamisch angeforderte Objekte
+**Definition:**  
+Der Heap ist ein Speicherbereich für dynamische Speicherzuweisungen.
 
-**Eigenschaften:**
-- Wird vom Garbage Collector verwaltet
-- Grösser als der Stack
-- Etwas langsamer
-- Lebensdauer: solange eine Referenz darauf existiert
+**Verwendung:**  
+Speichert Objekte und Daten, deren Grösse oder Lebensdauer zur Kompilierzeit nicht bekannt ist.
+
+**Verwaltung:**
+- Manuell (z.B. `malloc/free` in C)
+- Oder automatisch durch Garbage Collector (z.B. in Java, C#)
+
+**Struktur:**  
+Keine feste Struktur – Speicherblöcke können beliebig zugewiesen und freigegeben werden.
+
+**Vorteile:**
+- Flexibel
+- Geeignet für grosse und dynamische Datenstrukturen
+
+**Nachteile:**
+- Langsamere Speicherzuweisung im Vergleich zum Stack
+- Gefahr von Speicherlecks und Fragmentierung bei schlechter Verwaltung
 
 ---
 
 ## 🔍 Vergleich
 
-| Eigenschaft       | Stack                     | Heap                         |
-|------------------|---------------------------|------------------------------|
-| Speicherart       | LIFO                      | Dynamisch                    |
-| Typen             | Werttypen, lokale Variablen | Referenztypen                |
-| Lebensdauer       | Kurz (Methodendauer)       | Lang (bis Garbage Collector) |
-| Zugriff           | Sehr schnell               | Etwas langsamer              |
-| Speichergrösse     | Begrenzt                   | Gross                         |
+| Eigenschaft    | Stack                              | Heap                                           |
+|----------------|------------------------------------|------------------------------------------------|
+| Speicherart    | LIFO (Last-In, First-Out)          | Dynamisch                                      |
+| Typen          | Werttypen, lokale Variablen        | Referenztypen                                  |
+| Lebensdauer    | Kurz (begrenzt auf Funktionsdauer) | Lang bis zur Freigabe (z.B. Garbage Collector) |
+| Zugriff        | Sehr schnell                       | Etwas langsamer                                |
+| Speichergrösse | Begrenzt                           | Gross (abhängig vom System)                    |
+| Verwaltung     | Automatisch                        | Manuell oder durch Garbage Collector (z.B. C#) |
 
 ---
 
