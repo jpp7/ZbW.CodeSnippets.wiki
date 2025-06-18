@@ -10,6 +10,7 @@ Sidebar
 - [Huffmann Tree](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Huffmann-Tree)
 - [Jagged Arrays](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Jagged-Array)
 - [RedBlack Tree](https://github.com/jpp7/ZbW.CodeSnippets/wiki/RedBlack-Tree)
+- [Sprachfeatures chronologisch nach Version](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Sprachfeatures-chronologisch-nach-Version)
 - [Stack und Heap einfach erklört](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Stack-Heap-einfach-erklärt)
 - [Stack vs Heap](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Stack-vs-Heap)
 - [Stack vs Heap und warum heissen beide Heap](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Stack-vs-Heap-und-warum-heissen-beide-Heap)
