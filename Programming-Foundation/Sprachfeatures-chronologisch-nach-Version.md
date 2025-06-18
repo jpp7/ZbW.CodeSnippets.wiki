@@ -3,8 +3,8 @@
 Dieses Dokument ist ein umfassendes Nachschlagewerk aller wichtigen **C#-Sprachfeatures**, geordnet nach Sprachversion.
 Es enthält:
 
-✅ Motivation – Warum wurde das Feature eingeführt?  
 📝 Beschreibung – Was macht es und wie wirkt es sich aus?  
+✅ Motivation – Warum wurde das Feature eingeführt?  
 📌 Beispiel – Typischer C#-Code
 
 ---
