@@ -568,7 +568,18 @@ lokale funktionen.
 📌 Beispiel:
 
 ```csharp
-// Beispiel wird noch ergänzt
+int SummeBis(int n)
+{
+    // Lokale Hilfsfunktion
+    int Add(int a, int b) => a + b;
+
+    int sum = 0;
+    for (int i = 1; i <= n; i++)
+        sum = Add(sum, i);
+    return sum;
+}
+
+Console.WriteLine(SummeBis(5)); // 15
 ```
 
 ### 🔹 Nullable Reference Types
@@ -659,7 +670,9 @@ ranges und indices.
 📌 Beispiel:
 
 ```csharp
-// Beispiel wird noch ergänzt
+string[] monate = { "Jan", "Feb", "Mär", "Apr", "Mai", "Jun" };
+string[] fruehjahr = monate[2..5]; // Mär, Apr, Mai
+Console.WriteLine(string.Join(", ", fruehjahr));
 ```
 
 ### 🔹 `record`
@@ -939,11 +952,13 @@ primary constructors für alle typen.
 📌 Beispiel:
 
 ```csharp
-public class Rechteck(double breite, double höhe)
+public class Punkt(int x, int y)
 {
-    public double Fläche => breite * höhe;
+    public int X => x;
+    public int Y => y;
+    public double Länge => Math.Sqrt(x * x + y * y);
 }
 
-var r = new Rechteck(4, 5);
-Console.WriteLine(r.Fläche); // 20
+var p = new Punkt(3, 4);
+Console.WriteLine(p.Länge); // 5
 ```
