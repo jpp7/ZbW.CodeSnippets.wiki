@@ -4,7 +4,7 @@ Dieses Dokument ist ein umfassendes Nachschlagewerk aller wichtigen **C#-Sprachf
 Es enthält:
 
 📝 Beschreibung – Was macht es und wie wirkt es sich aus?  
-✅ Motivation – Warum wurde das Feature eingeführt?  
+✅ Motivation – Warum wurde das Feature eingeführt?
 📌 Beispiel – Typischer C#-Code
 
 ---
@@ -907,6 +907,25 @@ int s = sum(ref x, ref y); // 9
 
 ### 🔹 Primary Constructors für alle Typen
 
+📝 Beschreibung: Seit C# 12 können Klassen und Strukturen ihren Konstruktor direkt in der Typdeklaration angeben –
+ähnlich wie bei `record`‑Typen.
+
+✅ Motivation: Reduziert Boilerplate bei einfachen Datenklassen und macht unveränderliche Typen noch kompakter.
+
+📌 Beispiel:
+
+```csharp
+public class Punkt(int x, int y)
+{
+    public int X => x;
+    public int Y => y;
+    public double Länge => Math.Sqrt(x * x + y * y);
+}
+
+var p = new Punkt(3, 4);
+Console.WriteLine(p.Länge); // 5
+```
+
 ---
 
 ## 🧠 Basisoperationen in C#
@@ -942,23 +961,3 @@ entwickeln sich mit Fokus auf:
 - [C# Feature Evolution](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/introduction)
 
 🛠️ Stand: Juni 2025
-
-📝 Beschreibung: Seit C# 12 können Klassen und Strukturen einen Konstruktor direkt in der Typdeklaration definieren –
-ähnlich wie bei records.
-
-✅ Motivation: Dieses Feature wurde eingeführt, um Code effizienter, sicherer oder lesbarer zu machen – speziell bei
-primary constructors für alle typen.
-
-📌 Beispiel:
-
-```csharp
-public class Punkt(int x, int y)
-{
-    public int X => x;
-    public int Y => y;
-    public double Länge => Math.Sqrt(x * x + y * y);
-}
-
-var p = new Punkt(3, 4);
-Console.WriteLine(p.Länge); // 5
-```
