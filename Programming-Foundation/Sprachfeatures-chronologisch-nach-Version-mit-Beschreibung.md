@@ -30,9 +30,9 @@ automatische Speicherbereinigung (Garbage Collection) und ein einheitliches Typs
   mehrere Variablen auf dasselbe Objekt zeigen – Änderungen über eine Referenz sind für alle sichtbar. Ein typischer
   Fehler ist, anzunehmen, dass `struct`-Instanzen wie Klassen funktionieren (was zu unerwarteten Kopien führen kann)
   oder umgekehrt, Referenztypen zu kopieren ohne ein neues Objekt zu instanziieren (was nur die Referenz kopiert, nicht
-  das Objekt). Zudem kann eine Struktur nicht `null` sein (au sser als `Nullable<T>`), während Klassentypen `null` sein
+  das Objekt). Zudem kann eine Struktur nicht `null` sein (ausser als `Nullable<T>`), während Klassentypen `null` sein
   können – **Nullreferenzen** führten schon in C# 1.0 oft zu Laufzeitfehlern (NullReferenceException). Anders Hejlsberg
-  nannte das Fehlen einer **Non-Null-Sicherheit** später einen der grö ssten Fehler im C# 1.0-Design (dies wurde erst
+  nannte das Fehlen einer **Non-Null-Sicherheit** später einen der grössten Fehler im C# 1.0-Design (dies wurde erst
   mit **Nullable Reference Types** in C# 8 entschärft).
 * 🎓 **Lehr-Hinweise:** Zur Veranschaulichung der Wert-/Referenzsemantik bietet sich ein Experiment an: Studierende
   lassen zwei Methoden eine Klasse bzw. eine Struktur bearbeiten und beobachten, wie Änderungen innerhalb der Methode
@@ -89,14 +89,14 @@ automatische Speicherbereinigung (Garbage Collection) und ein einheitliches Typs
   Dieses Muster wurde in späteren Versionen (C# 3.0 und C# 6.0) mit Auto-Properties und Initializern stark vereinfacht,
   aber in 1.0 war es ein wesentliches Sprachfeature gegenüber z.B. Java, wo es solche Properties nicht gibt.
 * ✅ **Motivation:** Properties verbessern **Kapselung und Lesbarkeit**. Anstatt direkt Felder öffentlich zu machen (was
-  gegen Information Hiding verstö sst), kann man mit Properties kontrollierten Zugriff gewähren. Der Aufrufer kann
+  gegen Information Hiding verstösst), kann man mit Properties kontrollierten Zugriff gewähren. Der Aufrufer kann
   `obj.Name = "Max";` schreiben, was wie eine Feldzuweisung aussieht, aber der Setter könnte intern Validierung
   durchführen oder andere Aktionen. Damit verbinden Eigenschaften die Einfachheit der Feldzugriffe mit der Flexibilität
-  von Methoden. Au sserdem erleichtern Properties das Ändern der Implementierung später, ohne dass die aufrufende Syntax
+  von Methoden. Ausserdem erleichtern Properties das Ändern der Implementierung später, ohne dass die aufrufende Syntax
   sich ändert.
 * ⚠️ **Stolperfallen:** In C# 1.0 mussten Entwickler beim Implementieren darauf achten, keine Endlosschleife zu
   verursachen (z.B. im Getter versehentlich wieder `Name` aufrufen statt das Feld). Da automatische Properties fehlten,
-  war der Boilerplate-Code fehleranfällig und mühsam. Ein Missverständnis ist bisweilen, dass Properties wie blo sse
+  war der Boilerplate-Code fehleranfällig und mühsam. Ein Missverständnis ist bisweilen, dass Properties wie blosse
   öffentliche Felder behandelt werden – tatsächlich können sie aufwändige Logik enthalten. Beispielsweise kann ein
   Getter bei jedem Zugriff etwas berechnen, was seitens des Aufrufers nicht offensichtlich ist. Lehrende sollten
   betonen, dass Properties **Methoden** sind – etwa indem man eine Ausgabe in den Getter/Setter-Code integriert, um
@@ -105,7 +105,7 @@ automatische Speicherbereinigung (Garbage Collection) und ein einheitliches Typs
   Getter/Setter zu erläutern. Vergleichen Sie dies dann mit **öffentlichen Feldern**, um deutlich zu machen, warum
   Letztere problematisch sind (keine Kontrolle, keine Validierung). Eine gute Übung ist, eine Klasse `Konto` mit einer
   Eigenschaft `Kontostand` zu erstellen, die im Setter keinen negativen Wert zulässt – so verstehen die Lernenden den
-  Mehrwert gegenüber einem direkten Feld. Anschlie ssend kann gezeigt werden, wie sich ab C# 3.0 derselbe Effekt mit
+  Mehrwert gegenüber einem direkten Feld. Anschliessend kann gezeigt werden, wie sich ab C# 3.0 derselbe Effekt mit
   weniger Code durch Auto-Properties erzielen lässt (in C# 1.0 muss man den längeren Weg noch kennen, um ihn
   wertzuschätzen).
 * 📌 **Beispielcode:**
@@ -212,7 +212,7 @@ automatische Speicherbereinigung (Garbage Collection) und ein einheitliches Typs
   *Kommentare:* Im obigen Code wird `Tick?.Invoke(...);` verwendet – dieser Null-Conditional-Operator ist eigentlich
   erst ab C# 6.0 verfügbar. In C# 1.0 hätte man `if (Tick != null) Tick(...);` geschrieben. Das Lambda als Handler ist
   ebenfalls moderner Syntaxzucker (C# 3.0). Für Lehre kann man es dennoch zeigen und darauf hinweisen, dass ältere
-  C#-Versionen expliziter waren. Wichtig ist, das Konzept zu verstehen: Die `Timer`-Klasse wei ss nicht, was beim Tick
+  C#-Versionen expliziter waren. Wichtig ist, das Konzept zu verstehen: Die `Timer`-Klasse weiss nicht, was beim Tick
   passiert – sie ruft nur alle registrierten Methoden auf.
 
 ### Ausnahmebehandlung (Exceptions)
@@ -220,7 +220,7 @@ automatische Speicherbereinigung (Garbage Collection) und ein einheitliches Typs
 * 📝 **Beschreibung:** C# 1.0 führte ein strukturiertes **Exception-Handling** ein, ähnlich Java: Das Werfen und
   Auffangen von **Ausnahmen** steuert den Fehlerfluss. Mit dem Keyword `throw` wird ein Exception-Objekt (Unterklasse
   von `System.Exception`) geworfen, z.B. `throw new InvalidOperationException("Fehler");`. Fehler können mit
-  `try { ... } catch (Exception ex) { ... } finally { ... }` abgefangen werden. Der `try`-Block umschlie sst Code, der
+  `try { ... } catch (Exception ex) { ... } finally { ... }` abgefangen werden. Der `try`-Block umschliesst Code, der
   Exceptions auslösen könnte. `catch`-Blöcke fangen bestimmte Exception-Typen ab (z.B.
   `catch (ArgumentNullException ex)`), und das optionale `finally` wird *immer* ausgeführt – ob Exception oder nicht –
   etwa um Ressourcen freizugeben. C# 1.0 legte fest, dass jede geworfene Ausnahme ein Objekt sein muss, das von
@@ -240,7 +240,7 @@ automatische Speicherbereinigung (Garbage Collection) und ein einheitliches Typs
   kann. In C# 1.0 gab es zudem keine speziellen **Exception-Filter** (diese kamen erst in C# 6.0), daher musste man
   manche Fehlerbehandlungen umständlicher machen (z.B. Exception-Typ prüfen im Catch und ggf. rethrow). Apropos
   *rethrow*: Ein Pitfall ist, eine gefangene Exception mit `throw ex;` erneut zu werfen – besser ist `throw;` ohne
-  Parameter, da sonst der Stacktrace verloren geht. Lehrend sollte man diese Unterschiede betonen. Schlie sslich ist *
+  Parameter, da sonst der Stacktrace verloren geht. Lehrend sollte man diese Unterschiede betonen. Schliesslich ist *
   *Performance** ein Aspekt: Exceptions sind für echte Fehler gedacht, nicht für normale Kontrollflussabweigungen. In
   .NET sind sie vergleichsweise teuer; daher gilt die Regel: *Exceptions nur in Ausnahmefällen!*
 * 🎓 **Lehr-Hinweise:** Lassen Sie die Studierenden eine einfache Methode schreiben, die z.B. Division durch Null
@@ -296,7 +296,7 @@ automatische Speicherbereinigung (Garbage Collection) und ein einheitliches Typs
   ist also ein **Sicherheitsschalter**, der sicherstellt, dass Ressourcen rechtzeitig freigegeben werden (z.B. wird eine
   Datei nicht bis zum GC-Lauf offen gehalten). Gleichzeitig verbessert es die **Lesbarkeit**, weil klar erkennbar ist,
   wann eine Ressource nur in einem bestimmten Scope gebraucht wird.
-* ⚠️ **Stolperfallen:** Wichtig ist, dass das Objekt innerhalb des `using`-Blocks nicht au sserhalb verwendet wird –
+* ⚠️ **Stolperfallen:** Wichtig ist, dass das Objekt innerhalb des `using`-Blocks nicht ausserhalb verwendet wird –
   nach dem Block ist es disposed und weitere Zugriffe können Fehler werfen. Anfänger könnten versucht sein, die Referenz
   nach dem Block noch zu nutzen (was zu `ObjectDisposedException` führt). Zudem **darf im `using`-Header keine
   Null-Referenz** stehen – ist die Variable null, gibt es nichts zu disposen, aber das Konstrukt erwartet ein gültiges
@@ -307,7 +307,7 @@ automatische Speicherbereinigung (Garbage Collection) und ein einheitliches Typs
 * 🎓 **Lehr-Hinweise:** Demonstrieren Sie `using` am besten mit Datei- oder Stream-Operationen. Lassen Sie z.B. innerhalb
   eines using-Blocks eine Datei schreiben und erklären Sie, dass am Blockende automatisch `Close()`/`Dispose()`
   passiert. Eine gute Übung: ohne `using` dasselbe mit try-finally umsetzen, damit die Studierenden den von `using`
-  generierten Code verstehen. Au sserdem kann man mit einem kleinen Experiment zeigen, dass nach dem Block die Ressource
+  generierten Code verstehen. Ausserdem kann man mit einem kleinen Experiment zeigen, dass nach dem Block die Ressource
   unzugänglich ist (Versuch, auf das geschlossene FileStream zu schreiben).
 * 📌 **Beispielcode:**
 
@@ -338,7 +338,7 @@ automatische Speicherbereinigung (Garbage Collection) und ein einheitliches Typs
 
 *Wichtige Sprachversion mit .NET Framework 2.0 und Visual Studio 2005*
 
-**Überblick:** C# 2.0 markierte einen gro ssen Sprung in der Sprachentwicklung. Es wurden **Generics** eingeführt – ein
+**Überblick:** C# 2.0 markierte einen grossen Sprung in der Sprachentwicklung. Es wurden **Generics** eingeführt – ein
 Feature, das Typen parametrisierbar macht und für Typsicherheit in Sammlungen sorgt. Zudem kamen **anonyme Methoden** (
 als Vorläufer der Lambda-Ausdrücke), **Iteratoren** mittels `yield` für einfache Enumerationen, **Nullable Value Types
 ** (`int?`), **Partial**-Typen zur Aufteilung von Klassen sowie viele kleinere Verbesserungen (z.B. separate
@@ -370,23 +370,23 @@ brachten das Typsystem auf eine neue Stufe.
   zur Laufzeit existieren die konkreten Typen), was bessere Performance bietet als Java’s Erasure-Modell.
 * ⚠️ **Stolperfallen:** Anfangs tun sich viele mit der Syntax und Konzeption schwer. Ein typisches Missverständnis: *
   *Generics sind keine Templates wie in C++** – man kann z.B. nicht einfach mit generischen Typparametern arithmetische
-  Operationen durchführen (bis C# 11 fehlte etwa die Möglichkeit `T+T` zu nutzen, au sser man schränkte T über
+  Operationen durchführen (bis C# 11 fehlte etwa die Möglichkeit `T+T` zu nutzen, ausser man schränkte T über
   Interfaces ein). C# 2.0 erlaubte zwar **Constraints** (Einschränkungen) wie `where T : struct` oder
   `where T : IComparable`, aber es gab keine Möglichkeit, z.B. „T unterstützt + Operator“ auszudrücken (sowas kam erst
   mit statischen Interfaces in C# 11 generische Mathematik). Weitere Stolperfallen: **Boxing von Werttypen** geschieht
   zwar weniger, aber wenn man z.B. ein generisches Interface ohne Constraints wie `IComparable` verwendet, kann es
-  intern doch zu Boxing kommen, wenn T ein Werttyp ist und in ein `object` konvertiert wird. Au sserdem kann man keine
+  intern doch zu Boxing kommen, wenn T ein Werttyp ist und in ein `object` konvertiert wird. Ausserdem kann man keine
   Generics mit **Primitivtypen-Ersatz** nutzen (z.B. kein `List<void>` – unsinnig; oder kein generischer Array-Typ ohne
   Referenz). In C# 2.0 fehlte auch die Möglichkeit, **generische Typen in Attributen** zu verwenden (Attributklassen
   konnten nicht generisch sein – das wurde erst in C# 11 gelöst). Entwickler sollten auch auf **Typinflation** achten:
-  zu viele Spezialisierungen können theoretisch zu grö sserem IL führen, aber in der Praxis ist das selten
+  zu viele Spezialisierungen können theoretisch zu grösserem IL führen, aber in der Praxis ist das selten
   problematisch.
 * 🎓 **Lehr-Hinweise:** Der Mehrwert von Generics lässt sich am besten durch Vergleich demonstrieren: Schreiben Sie mit
   den Lernenden eine Klasse `KisteObjekt`, die ein `object` enthält (also unspezifisch, analog zu einer vor-generischen
   Liste), und zeigen Sie, dass man dort *alles* reinpacken kann, aber beim Herausnehmen casten muss – was zu
   Fehlerquellen führt. Dann definieren Sie eine generische `Kiste<T>` mit demselben Zweck. Plötzlich ist `Kiste<int>`
   streng auf int fixiert; ein Cast entfällt. Eine Übung: Implementieren Sie eine generische Methode
-  `T Max<T>(T a, T b)`, die das grö ssere von zwei Objekten zurückgibt, und nutzen Sie dafür Constraint
+  `T Max<T>(T a, T b)`, die das grössere von zwei Objekten zurückgibt, und nutzen Sie dafür Constraint
   `where T : IComparable<T>` um das Vergleichs-Interface zu verlangen. So sehen die Studierenden Generics in Verbindung
   mit Constraints. Auch das Thema **Boxing/Unboxing** kann man mit einem einfachen Benchmark vergleichen: 1 Mio.
   Zugriffe auf eine `ArrayList` mit int vs. 1 Mio. Zugriffe auf `List<int>` – der Zeitunterschied macht Eindruck.
@@ -511,7 +511,7 @@ brachten das Typsystem auf eine neue Stufe.
 
   Hier wird einer `Action<string>` (ein vordefinierter Delegate-Typ für Methoden ohne Rückgabewert mit einem
   string-Parameter) eine Methode zugewiesen, die keinen Namen hat. Anonyme Methoden können auf Variablen des umschlie
-  ssenden Scopes zugreifen (**Closure** bilden). Allerdings war die Syntax noch etwas verboser als die später
+ ssenden Scopes zugreifen (**Closure** bilden). Allerdings war die Syntax noch etwas verboser als die später
   eingeführten Lambda-Ausdrücke.
 * ✅ **Motivation:** Anonyme Methoden vereinfachten den Umgang mit Delegates und Events enorm. In C# 1.0 musste man immer
   eigene Methoden definieren, um z.B. Event-Handler bereitzustellen, was zu „Methodenflut“ führen konnte, wenn Handler
@@ -543,8 +543,8 @@ brachten das Typsystem auf eine neue Stufe.
   als Namen wie "<>AnonymousMethod" auftauchten.
 * 🎓 **Lehr-Hinweise:** Man kann anhand eines einfachen Event-Beispiels zeigen, wie man in C# 1.0 umständlich einen
   Handler schreibt vs. in C# 2.0 eine anonyme Methode direkt beim `+=`. Als Übung können Studierende eine Liste von
-  Buttons generieren und jedem mit einer anonymen Methode eine individuelle Nachricht verpassen – dabei stö sst man auf
-  das erwähnte Capture-Problem, was diskutiert werden kann. Au sserdem lohnt es, darauf hinzuweisen, dass Lambdas diese
+  Buttons generieren und jedem mit einer anonymen Methode eine individuelle Nachricht verpassen – dabei stösst man auf
+  das erwähnte Capture-Problem, was diskutiert werden kann. Ausserdem lohnt es, darauf hinzuweisen, dass Lambdas diese
   Syntax ablösen – man kann eine anonyme Methode mit einer Lambda im nächsten Abschnitt vergleichen, damit der Übergang
   klar wird.
 * 📌 **Beispielcode:**
@@ -563,7 +563,7 @@ brachten das Typsystem auf eine neue Stufe.
   }
   ```
 
-  Im ersten Fall spart man sich die separate Methode. Die anonyme Methode *captured* evtl. äu ssere Variablen.
+  Im ersten Fall spart man sich die separate Methode. Die anonyme Methode *captured* evtl. äussere Variablen.
   Beispielsweise könnte man `int count=0; ... delegate { count++; }`. Dann wird `count` auch nach der Methode
   weiterleben, solange der Delegate lebt. Das ist mächtig, aber erklärungsbedürftig (Closures). Die zweite Variante
   zeigt den Boilerplate in C# 1.0 – man brauchte einen Methodennamen. In modernen C# verwendet man fast immer Lambdas
@@ -588,10 +588,10 @@ brachten das Typsystem auf eine neue Stufe.
   Riesenmethode im selben File abgelegt (oft im InitializeComponent innerhalb Form1.cs), was unübersichtlich war und bei
   versehentlichem Editieren Probleme machte. Partial Classes verbesserten auch die **Teamarbeit** – mehrere Entwickler
   konnten an verschiedenen Teilen derselben Klasse arbeiten, ohne ständig Merge-Konflikte in einer Datei. Kurz: Partial
-  Classes erhöhen Modularität und Wartbarkeit gro sser Klassen oder generierter Klassen.
+  Classes erhöhen Modularität und Wartbarkeit grosser Klassen oder generierter Klassen.
 * ⚠️ **Stolperfallen:** Partial bedeutet nicht, dass beliebige Aufteilung immer sinnvoll ist. Es ist eher für
   tool-generierten Code gedacht. Wenn Entwickler eigenständig ihre Klasse auf viele Dateien verteilen, kann das ein *
-  *Code-Smell** sein (Klasse evtl. zu gro ss oder unübersichtlich). Au sserdem gibt es einige Einschränkungen: Alle
+  *Code-Smell** sein (Klasse evtl. zu gross oder unübersichtlich). Ausserdem gibt es einige Einschränkungen: Alle
   Partial-Teile müssen dasselbe **Assembly**-Modul ergeben (man kann nicht halbe Klasse in DLL A und halbe in DLL B
   haben). Der Compiler meldet Fehler, wenn sich Teile widersprechen (z.B. zwei unterschiedliche Basisklassen
   deklarieren). **Konstruktoren** können tricky sein: Es gibt keine *partial constructors* – man muss einen
@@ -654,7 +654,7 @@ Language Integrated Query) bildeten. Zu den wichtigsten neuen Features gehören 
 **, **anonyme Typen**, **objekt-/Collection-Initialisierer**, **erweiterte Initialisierung von Arrays/Listen**, *
 *Extension Methods** sowie **implizit typisierte Variablen** (`var`). Diese Features verzahnen sich: Lambdas und
 Expression Trees ermöglichen LINQ-Abfragen, anonyme Typen erlauben Projektionen, `var` vereinfacht den Umgang damit,
-Extension Methods machen LINQ-Methodensyntax (`.Where()`, `.Select()`) möglich. Au sserdem wurden **Auto-Implemented
+Extension Methods machen LINQ-Methodensyntax (`.Where()`, `.Select()`) möglich. Ausserdem wurden **Auto-Implemented
 Properties** (Kurzschreibweise für Properties) und **Partial Methods** (Erweiterung der partial-Konzepte) eingeführt.
 Insgesamt galt C# 3.0 als bahnbrechend, da es die Sprache um viele *funktionale Elemente* ergänzte und LINQ als
 *Killer-Feature* lieferte. C# entwickelte sich so von einer rein objektorientierten Sprache zu einem
@@ -678,7 +678,7 @@ multiparadigmatischen Kraftpaket.
   zu machen, z.B. Higher-Order-Functions einfacher zu nutzen (Methoden, die Methoden übergeben bekommen). Darüber hinaus
   erlauben Lambdas mit Expression Trees, Code als Datenstruktur zu behandeln – das war für LINQ to SQL/Entities wichtig:
   Ein Lambda `c => c.Age > 30` konnte als Expression Tree ausgewertet werden, um eine SQL-Where-Klausel zu bauen. Das
-  hei sst Lambdas eröffneten neue Möglichkeiten wie *metaprogramming at runtime*. Insgesamt tragen sie zum Paradigmenmix
+  heisst Lambdas eröffneten neue Möglichkeiten wie *metaprogramming at runtime*. Insgesamt tragen sie zum Paradigmenmix
   bei: funktionale Patterns (Filter, Map, Reduce) lassen sich in C# elegant ausdrücken.
 * ⚠️ **Stolperfallen:** Obwohl Lambdas syntaktisch einfacher sind, bergen sie ähnliche Fallen wie anonyme Methoden: *
   *Closures**. Das erwähnte Schleifenvariablen-Capture-Problem existierte ursprünglich auch mit Lambdas (bis C# 5
@@ -689,7 +689,7 @@ multiparadigmatischen Kraftpaket.
   sollte es wissen (z.B. Memory-Analyse). Eine spezifische Stolperfalle: Lambdas können in LINQ zwei Bedeutungen haben –
   als Delegates (für LINQ to Objects) oder als Expression Trees (für LINQ to SQL). Ein Missverständnis ist, dass jeder
   Lambda ein Expression Tree sei – dem ist nicht so, nur wenn der zugewiesene Typ `Expression<...>` erwartet wird. Au
-  sserdem können Lambdas in Debuggern schwerer zu lesen sein (Name generiert). Schlie sslich kann **übermä ssiger
+ sserdem können Lambdas in Debuggern schwerer zu lesen sein (Name generiert). Schliesslich kann **übermässiger
   Lambda-Einsatz** den Code unübersichtlich machen, wenn Schachtelungen zu tief werden – wie immer gilt: lesbarer Code >
   cleverer Code.
 * 🎓 **Lehr-Hinweise:** Beginnen Sie mit einfachen Beispielen: Wandeln Sie eine Liste mit
@@ -820,10 +820,10 @@ multiparadigmatischen Kraftpaket.
   funktionalen Programmierung mit LINQ.
 * ⚠️ **Stolperfallen:** Ein anonymer Typ ist nur innerhalb der **gleichen Methode** (bzw. dem Gültigkeitsbereich)
   wirklich brauchbar, weil er keinen Namen hat. Man kann `var` verwenden, um ihn lokal zu halten, aber man kann ihn
-  nicht als Rückgabetyp einer öffentlichen Methode verwenden (au sser man gibt `object` zurück, was aber die Vorteile
+  nicht als Rückgabetyp einer öffentlichen Methode verwenden (ausser man gibt `object` zurück, was aber die Vorteile
   negiert). Daher eignen sich anonyme Typen vor allem für *transiente, interne* Datenstrukturen. Versucht man, sie aus
   einer Methode herauszugeben, muss der Aufrufer `dynamic` oder Reflection nutzen – was nicht Sinn der Sache ist. Für
-  öffentliche APIs sollte man lieber benannte Klassen oder Tupel (ab C# 7 ValueTuple) verwenden. Au sserdem sind anonyme
+  öffentliche APIs sollte man lieber benannte Klassen oder Tupel (ab C# 7 ValueTuple) verwenden. Ausserdem sind anonyme
   Typen **immutable** (alle Properties readonly) – das ist meist ok (Datentransferobjekte), aber man kann ihre Felder
   nach Erstellung nicht ändern. Ein weiteres Missverständnis: Manche denken, `var person = new { ... }` sei etwas wie
   `dynamic` – aber es ist streng typisiert, nur der Typ ist eben vom Compiler erzeugt. Für Lernende ist wichtig, dass
@@ -839,7 +839,7 @@ multiparadigmatischen Kraftpaket.
   Übung: Lassen Sie die Teilnehmer eine Methode schreiben, die z.B. zwei Werte zusammen verpackt und innerhalb derselben
   Methode damit weiterarbeitet. Etwa: `var duo = new { A = 5, B = "X" }; Console.WriteLine(duo.A + ", " + duo.B);`. So
   sehen sie, wie einfach man strukturierte Daten erzeugen kann. Diskutieren Sie, wann man besser eine eigene Klasse
-  schreibt (z.B. wenn die Struktur mehrfach oder au sserhalb gebraucht wird).
+  schreibt (z.B. wenn die Struktur mehrfach oder ausserhalb gebraucht wird).
 * 📌 **Beispielcode:**
 
   ```csharp
@@ -855,9 +855,9 @@ multiparadigmatischen Kraftpaket.
 
   Hier erzeugen wir einen anonymen Typ mit drei Eigenschaften. `auto` hat einen vom Compiler generierten Typ, der
   `Marke` (string), `Baujahr` (int) und `Elektro` (bool) enthält. `auto.ToString()` wurde vom Compiler überschrieben,
-  sodass es alle Property-Namen und Werte anzeigt. Wir können `auto.Marke` nutzen, der Compiler wei ss, dass das ein
+  sodass es alle Property-Namen und Werte anzeigt. Wir können `auto.Marke` nutzen, der Compiler weiss, dass das ein
   `string` ist – **starke Typisierung trotz anonymem Typ!** Versucht man, `return auto;` aus einer Methode zu geben,
-  wird das schwierig zu handhaben beim Aufrufer, weil der Typ kein Namen hat (au sser als `object` oder via `dynamic` –
+  wird das schwierig zu handhaben beim Aufrufer, weil der Typ kein Namen hat (ausser als `object` oder via `dynamic` –
   was die Vorteile verliert). Im Kontext von LINQ werden solche anonymen Typen oft in einer Methode verbleiben (z.B. in
   der Main oder in einer Query-Ausführung). **Fazit:** Anonyme Typen sind praktische temporäre Datenhalter,
   hauptsächlich für LINQ und lokale Verwendung gedacht.
@@ -887,7 +887,7 @@ multiparadigmatischen Kraftpaket.
   `meineListe.Where(...)` schreiben, ohne die Klasse List<T> verändern zu müssen – `Where` ist einfach eine Extension
   auf IEnumerable<T>. So konnte Microsoft LINQ-Funktionalität allen Auflistungen beibringen, ohne den Collections-Code
   anzufassen. Darüber hinaus fördern Extension Methods die **Fluent API**-Stilistik: Methodenketten wie
-  `obj.Methode1().Methode2()` lassen sich auch dann realisieren, wenn `obj.Methode1` eigentlich au sserhalb definiert
+  `obj.Methode1().Methode2()` lassen sich auch dann realisieren, wenn `obj.Methode1` eigentlich ausserhalb definiert
   ist. Entwickler können eigene Erweiterungen schreiben, z.B. `.ToInt32(this string s)` um Strings bequem in Ints zu
   konvertieren, was die Lesbarkeit erhöht (`"123".ToInt32()` statt `Int32.Parse("123")`). Kurz: Man kann die
   Sprache/Library **erweitern**, als hätte man die Klassen selbst modifiziert – natürlich unter Kontrolle: Extensions
@@ -899,10 +899,10 @@ multiparadigmatischen Kraftpaket.
   Compiler wählt nach gewissen Regeln oder gibt Ambiguitätsfehler. Eine konzeptionelle Falle: Manche könnten denken,
   Extension Methods *ändern* die Klasse – dem ist nicht so. Sie sind syntaktischer Zucker. Im IL sind es weiterhin
   normale statische Methoden, d.h. z.B. `private` Member des erweiterten Typs können sie nicht sehen (sie sind nicht
-  Teil der Klasse). Für den objektorientierten Entwurf hei sst das: Extension Methods verletzen nicht die Kapselung des
-  Types. Allerdings können sie bei **Intellisense** alle auftauchen, was bei übermä ssig vielen Extensions an
+  Teil der Klasse). Für den objektorientierten Entwurf heisst das: Extension Methods verletzen nicht die Kapselung des
+  Types. Allerdings können sie bei **Intellisense** alle auftauchen, was bei übermässig vielen Extensions an
   Standardtypen zu Unübersichtlichkeit führen kann. Ein Design-Tipp: Nur sinnvolle, zum Typ passende Extensions
-  definieren. Au sserdem aufpassen bei Vererb hierarchien: Extension Methods werden *nicht* virtuell gebunden – der
+  definieren. Ausserdem aufpassen bei Vererb hierarchien: Extension Methods werden *nicht* virtuell gebunden – der
   aufrufende Typ bestimmt, welche Extension zum Einsatz kommt, nicht die tatsächliche Laufzeitklasse. Das ist selten
   relevant, aber man sollte wissen, dass Polymorphie hier nicht greift.
 * 🎓 **Lehr-Hinweise:** Ein guter Start ist es, eine simple Extension Method für einen bekannten Typ zu schreiben – z.B.
@@ -966,7 +966,7 @@ multiparadigmatischen Kraftpaket.
   Problem ist. In Summe macht `var` den Code knapper und oft leserlicher, ohne die Typsicherheit aufzugeben.
 * ⚠️ **Stolperfallen:** Eine potentielle Gefahr ist **Überbenutzung von `var`**, sodass der Code undurchsichtig wird.
   Wenn der Typ nicht aus dem Kontext klar hervorgeht, kann `var` die Lesbarkeit mindern. Beispiel:
-  `var result = DoStuff();` – hier wei ss man ohne IntelliSense nicht, was DoStuff zurückgibt. Best Practice: `var` dort
+  `var result = DoStuff();` – hier weiss man ohne IntelliSense nicht, was DoStuff zurückgibt. Best Practice: `var` dort
   nutzen, wo der Typ *eindeutig ersichtlich* ist (literale oder New-Expression rechts, oder bekannte Methode). In Teams
   sollte man Konventionen abstimmen, wie streng `var` eingesetzt wird. Ein weiteres Missverständnis: Manche dachten
   anfangs, `var` mache C# zu einer dynamisch getypten Sprache – dem ist nicht so. Der Compiler ersetzt `var x = <expr>`
@@ -1063,7 +1063,7 @@ multiparadigmatischen Kraftpaket.
 
   In diesem Beispiel sieht man eine Klasse `Produkt` mit drei Properties, keine Felder sichtbar. Dennoch kann man mit
   Objekt-Initialisierern (auch neu in C# 3.0) die Properties setzen und verwenden. Der `Preis` hat einen privaten
-  Setter – d.h. von au ssen read-only, innen (z.B. im Konstruktor oder Methoden) könnte man ihn setzen. In C# 3.0 war
+  Setter – d.h. von aussen read-only, innen (z.B. im Konstruktor oder Methoden) könnte man ihn setzen. In C# 3.0 war
   dies der Weg, um quasi readonly-Properties zu haben (nur intern setzbar). Wichtiger Hinweis: Der Compiler erstellt
   intern etwa so etwas wie:
 
@@ -1075,7 +1075,7 @@ multiparadigmatischen Kraftpaket.
   }
   ```
 
-  (Tatsächliche Namensgebung compiler-generiert). Das muss man aber selten wissen, au sser man macht z.B. Reflection
+  (Tatsächliche Namensgebung compiler-generiert). Das muss man aber selten wissen, ausser man macht z.B. Reflection
   oder Serialisierung – dort tauchen diese Fieldnamen auf. Insgesamt machen Auto-Properties den Code von
   Standard-Datenobjekten viel sauberer – ein klarer Gewinn an Didaktik und Effizienz.
 
@@ -1152,7 +1152,7 @@ multiparadigmatischen Kraftpaket.
   eine Methode als `partial void MeineMethode(...);` **ohne Body** deklarieren. In einer anderen Partial-Datei kann man
   optional die Implementierung `partial void MeineMethode(...) { ... }` bereitstellen. Wenn keine Implementierung
   vorhanden ist, werden *Aufrufe* dieser Methode beim Kompilieren entfernt. Partial Methods müssen `void` sein (keine
-  Rückgabe au sser eventuell via `out`-Parameter) und haben implizit `private` Sichtbarkeit. Ihr Haupteinsatzzweck ist
+  Rückgabe ausser eventuell via `out`-Parameter) und haben implizit `private` Sichtbarkeit. Ihr Haupteinsatzzweck ist
   es, Code-Generatoren Hooks zu bieten: Der generierte Teil einer Klasse kann eine partial method definieren und an
   bestimmten Stellen aufrufen; der Entwickler kann entscheiden, ob er diese Hooks implementiert (dann passiert beim
   Aufruf etwas) oder nicht (dann ist der Aufruf ein No-Op).
@@ -1172,7 +1172,7 @@ multiparadigmatischen Kraftpaket.
   Implementationsstatus entweder da ist oder nicht – aber der Compiler sorgt dafür, dass wenn nicht implementiert, alles
   konsistent weggelassen wird (auch an Stellen, wo man z.B. ihren Rückgabewert nutzen wollte, was nicht geht, weil sie
   void ist). In der Praxis bekommen normale Anwendungsentwickler partial methods selten direkt zu Gesicht – es ist eher
-  ein Mechanismus im generierten Code. Deshalb kann es sein, dass Studierende kaum auf Partial Methods sto ssen, au sser
+  ein Mechanismus im generierten Code. Deshalb kann es sein, dass Studierende kaum auf Partial Methods stossen, ausser
   sie schauen auto-generierten Code (z.B. WinForms Designer ruft partial `InitializeComponent()` auf, den es in einer
   Teilklasse implementiert).
 * 🎓 **Lehr-Hinweise:** Partial Methods kann man demonstrieren, indem man eine Partial Class per Hand schreibt: z.B.
@@ -1229,9 +1229,9 @@ multiparadigmatischen Kraftpaket.
 
   In diesem konstruierten Beispiel hat der generierte Teil (vielleicht von einem ORM) vorgesehen, beim Ändern des Namens
   eine Hook-Methode zu callen. Der Nutzer hat sich entschieden, diese Hook zu implementieren und loggt eine Meldung.
-  Hätte er die Implementation weggelassen, würde der Setter einfach \_name setzen, ohne Performance-Einbu sse, denn
+  Hätte er die Implementation weggelassen, würde der Setter einfach \_name setzen, ohne Performance-Einbusse, denn
   `OnNameChanging`-Aufruf würde wegoptimiert. So zeigen Partial Methods ihr Potenzial. Beachten: OnNameChanging ist
-  `void`, man kann keine Werte damit beeinflussen au sser via ref/out Parameter (hier nicht genutzt). Dieses Pattern (
+  `void`, man kann keine Werte damit beeinflussen ausser via ref/out Parameter (hier nicht genutzt). Dieses Pattern (
   On<Property>Changing/Changed) wurde tatsächlich in einigen .NET-Generatoren verwendet (z.B. LINQ to SQL Entities
   hatten solche Partial Methods für Validate, OnLoaded etc.). Für Studierende ist dies ein fortgeschrittenes Feature –
   interessant, aber nicht alltäglich im eigenen Code.
@@ -1280,7 +1280,7 @@ gemacht hat, aber keine tiefgreifenden Syntaxänderungen wie LINQ einführte.
   ** in typübergreifenden Szenarien zu erhöhen – man kann in C# fast so schreiben wie in einer Scriptsprache, wenn man
   es benötigt. Für manche Metaprogrammierung oder Proxy/Dispatch-Szenarien kann dynamic ebenso nützlich sein (z.B.
   Logging-Wrapper, die Methodenaufrufe durchreichen).
-* ⚠️ **Stolperfallen:** Der gro sse Nachteil: Man verliert die **Compilezeit-Prüfung** und IntelliSense. Fehler im
+* ⚠️ **Stolperfallen:** Der grosse Nachteil: Man verliert die **Compilezeit-Prüfung** und IntelliSense. Fehler im
   Umgang mit dynamic zeigen sich erst zur Laufzeit. Das kann robusten Code gefährden, wenn man dynamic unbedacht überall
   einsetzt. Daher sollte dynamic sparsam und gezielt verwendet werden. Performance: dynamic-Aufrufe sind deutlich
   langsamer als normale statische Aufrufe – im Hintergrund laufen Reflection oder COM-Dispatch-Calls. Der DLR binder
@@ -1382,11 +1382,11 @@ gemacht hat, aber keine tiefgreifenden Syntaxänderungen wie LINQ einführte.
   ```
 
   Dann Aufrufe: `SagHallo("Welt");` (nimmt "Hallo", false), `SagHallo("Welt", "Hi");` (nimmt Hi, false),
-  `SagHallo("Welt", gross:true);` (Hallo in Gro ssbuchstaben, da gruss default "Hallo" bleibt), etc. Studierende sehen,
+  `SagHallo("Welt", gross:true);` (Hallo in Grossbuchstaben, da gruss default "Hallo" bleibt), etc. Studierende sehen,
   dass je nach weggelassenen Parametern unterschiedliche Defaults greifen. Betonen Sie, dass die Signatur in IL so
   behandelt wird, als gäbe es Overloads – und erklären Sie das Versionierungsproblem vielleicht anhand Haacked-Blog, den
   wir zitiert haben. Benannte Parameter: Ermutigen Sie, diese zu nutzen, wenn man an Klarheit gewinnt (z.B. wenn eine
-  Methode 3 bool-Parameter hat, sind benannte fast Pflicht, sonst wei ss niemand, welcher true für was steht). Machen
+  Methode 3 bool-Parameter hat, sind benannte fast Pflicht, sonst weiss niemand, welcher true für was steht). Machen
   Sie aber auch klar, dass man nicht alles immer benennen muss – meistens nur ab dem ersten optional, oder zur Klarheit.
 * 📌 **Beispielcode:**
 
@@ -1443,7 +1443,7 @@ gemacht hat, aber keine tiefgreifenden Syntaxänderungen wie LINQ einführte.
 * ⚠️ **Stolperfallen:** Varianz gilt nur für Referenztypen. Mit Werttypen kann man das nicht nutzen – z.B.
   `IEnumerable<int>` ist *nicht* kovariant zu `IEnumerable<object>`, das funktioniert nicht, weil int->object Boxen
   involviert. Auch ist Varianz nur an Interface- und Delegate-Definitionen möglich, nicht an Klassen (Klassen können
-  nicht `out`/`in` generisch sein). Au sserdem gilt es nur in bestimmten Kontexten: Ein `List<Cat>` ist *keine*
+  nicht `out`/`in` generisch sein). Ausserdem gilt es nur in bestimmten Kontexten: Ein `List<Cat>` ist *keine*
   `List<Animal>` – weil List<T> hat sowohl Getter als auch Setter (Input und Output), daher kann es nicht kovariant
   sein. Sprich: nur reine Output-Interfaces wie IEnumerable sind kovariant. Manchmal erwarten Entwickler dann, alles sei
   flexibel, und stolpern darüber, dass invariante generische Typen streng bleiben. Ein kleiner Pitfall: Covarianz
@@ -1513,7 +1513,7 @@ gemacht hat, aber keine tiefgreifenden Syntaxänderungen wie LINQ einführte.
 
 *Veröffentlicht mit .NET Framework 4.5 und Visual Studio 2012*
 
-**Überblick:** C# 5.0 fokussierte sich fast ausschlie sslich auf das bahnbrechende **Async/Await**-Muster für asynchrone
+**Überblick:** C# 5.0 fokussierte sich fast ausschliesslich auf das bahnbrechende **Async/Await**-Muster für asynchrone
 Programmierung. Dieses Sprachfeature ermöglichte es, asynchrone Vorgänge mit einer Syntax zu schreiben, die dem
 synchronen Code sehr ähnlich sieht – eine enorme Erleichterung gegenüber den bisherigen Callback- und
 Task-Contination-Methoden. Daneben gab es kleinere Ergänzungen wie die **Caller-Info-Attribute** (`CallerMemberName`,
@@ -1544,13 +1544,13 @@ der asynchrone Programmierung in .NET dramatisch vereinfachte und populär macht
   Begin/End-IAsyncResult Pattern, Ereignisse) oder schwer lesbar (Callbacks mit Lambda/Anon-Methoden,
   Task.ContinueWith-Ketten). Dies führte zu **Callback-Hell** und komplexem Fehlerhandling. Async/Await revolutionierte
   das, indem es die *Inversion of Control* wieder ent-invertiert hat: Man schreibt Code linear (Try/Catch funktioniert
-  erwartungsgemä ss über await hinweg), aber die Ausführung ist asynchron. Dadurch können Entwickler leicht **Responsive
+  erwartungsgemäss über await hinweg), aber die Ausführung ist asynchron. Dadurch können Entwickler leicht **Responsive
   UIs** und skalierfähige Server schreiben, ohne in blockierende Aufrufe zu laufen, und ohne den Kopf in komplizierte
   Zustandsautomaten zu zerbrechen – der Compiler erledigt das. Es verbessert auch die **Fehlerbehandlung**: eine
   Exception in einer async-Methode wird im zurückgegebenen Task vermerkt und kann durch await im Aufrufer in einem
   normalen try/catch gefangen werden. Insgesamt hat Async/Await die .NET-Welt verändert und asynchrone Programmierung
   zum Mainstream gemacht, weil sie viel einfacher zugänglich wurde.
-* ⚠️ **Stolperfallen:** Trotz der Erleichterung gibt es Fallstricke. Einer der grö ssten: **Deadlocks durch
+* ⚠️ **Stolperfallen:** Trotz der Erleichterung gibt es Fallstricke. Einer der grössten: **Deadlocks durch
   Synchronisationskontext** – wenn man `Task.Result` oder `.Wait()` auf einen Task im UI-Thread macht, kann es
   passieren, dass der erwartende Fortsetzungsthread blockiert ist (typisches Deadlock-Muster). Deshalb die Regel: Nicht
   mischen, nie `async`-Aufgaben synchron blockieren, sondern immer `await` verwenden („async all the way down“). Eine
@@ -1637,7 +1637,7 @@ der asynchrone Programmierung in .NET dramatisch vereinfachte und populär macht
   Der FilePath ist vollständig – kann Sicherheitsbedenken auslösen, wenn man Pfade in Logs haben will oder nicht (ggf.
   kann man per `Path.GetFileName` kürzen). Das MemberName liefert bei Properties den Property-Namen, bei Methoden den
   Namen, bei Asynclambdas wird's komplizierter (kann Compiler-generierte Namen liefern), aber in der Regel passt es. Au
-  sserdem funktioniert CallerMemberName nicht bei parametrierter generischer Methode (dann spuckt es manchmal
+ sserdem funktioniert CallerMemberName nicht bei parametrierter generischer Methode (dann spuckt es manchmal
   Compiler-spezifische Namen). Aber in normaler Anwendung solide. Anders als generelle Reflection ist dies nur für
   Logging etc., nicht für Programmlogik – sollte man auch so einsetzen (z.B. nicht ControlFlow drauf bauen).
 * 🎓 **Lehr-Hinweise:** Am besten anhand eines simplen Logging-Methoden Beispiels demonstrieren. Schreiben Sie eine
@@ -1687,7 +1687,7 @@ der asynchrone Programmierung in .NET dramatisch vereinfachte und populär macht
 
   Das erspart uns `RaisePropertyChanged("FieldName")` oder `nameof(FieldName)`. Das verringert Tippfehler und erfordert
   keine Repetition des Namens, was Wartung verbessert, sollte der Name sich ändern (Rename-Refactoring erfasst
-  methodenNamen aber es gab oft Strings, die verga ssen).
+  methodenNamen aber es gab oft Strings, die vergassen).
   Insgesamt sind Caller Infos kleinere Features, aber sehr praktisch – und (im Kontext Didaktik) auch interessant, weil
   sie zeigen, dass der Compiler sehr kontextabhängig Code generieren kann, der dem Entwickler Diagnosedaten liefert ohne
   Performance-Kosten (die Werte sind Konstanten).
@@ -1703,7 +1703,7 @@ eliminierten und den Code knapper und klarer machen. Darunter: **Null-Conditiona
 Propagator genannt) zur eleganten Null-Prüfung, **String Interpolation** (`$"Hallo {name}"`) anstelle von
 `string.Format`, **nameof**-Operator, **Expression-bodied Member** (Lambda-ähnliche Methoden/Properties), *
 *Auto-Property Initializer** (Initialwert direkt bei Auto-Property), **using static** (Statische Importe), **Exception
-Filters** (`catch (Exception ex) when (Bed)`), u.a. Au sserdem wurde der C#-Compiler Roslyn selbst open-source und in C#
+Filters** (`catch (Exception ex) when (Bed)`), u.a. Ausserdem wurde der C#-Compiler Roslyn selbst open-source und in C#
 geschrieben – was aber eher für Tools wichtig ist. Das gemeinsame Ziel vieler C# 6 Features war, **Code zu verkürzen und
 typische Muster eleganter** auszudrücken.
 
@@ -1730,7 +1730,7 @@ typische Muster eleganter** auszudrücken.
   `a?.b?.c?.d` ist das Gold wert – früher musste man unübersichtliche if-Kaskaden oder logische Verkettungen machen. Der
   Operator trägt zur *defensiven Programmierung* bei, weil er Nullpfade sanft abfängt, statt Crash. Er wird häufig mit
   `??` genutzt, um im Nullfall etwas zu substituieren.
-* ⚠️ **Stolperfallen:** Der `?.` macht *stille* Nullpropagation – das hei sst, wenn wirklich ein Nullproblem vorliegt,
+* ⚠️ **Stolperfallen:** Der `?.` macht *stille* Nullpropagation – das heisst, wenn wirklich ein Nullproblem vorliegt,
   bemerkt man es u.U. nicht, weil man es wegpropagiert. Das ist erwünscht in manchen Fällen, in anderen will man
   vielleicht doch explizit eine Exception, um einen Bug früh zu sehen. Also sollte man ihn bewusst einsetzen, wo Null
   ein erwartbarer Zustand ist, nicht reflexartig überall. Der Rückgabewerttyp bei ValueTypes wird hochgehoben zu
@@ -1738,7 +1738,7 @@ typische Muster eleganter** auszudrücken.
   sonst Typmismatch). Bei `?.Invoke()` (Delegate-Aufruf) ist es besonders nützlich (ersetzt `if(del != null) del();`),
   aber dann result type auch Nullable falls void -> bool? evtl. ungenutzt. Ein Randfall: `obj?.Method()` wenn Method
   void ist, ergibt der Gesamtausdruck null (vom Typ void? - was es nicht gibt, aber hier speziell: es wird als `void`
-  Statement behandelt mit Nullcheck). Das hei sst man kann `obj?.M();` als Kurzform für `if(obj != null) obj.M();`
+  Statement behandelt mit Nullcheck). Das heisst man kann `obj?.M();` als Kurzform für `if(obj != null) obj.M();`
   nutzen; das ist toll, aber es hat das unbeschriebene semantics dass es Null ausblendet.
 * 🎓 **Lehr-Hinweise:** Zeigen Sie ein einfaches Szenario: z.B. eine verschachtelte Objektstruktur
   `person.Adresse.Stadt.Name`. Erklären Sie, man will checken ob person, address, stadt jeweils existieren bevor Name zu
@@ -1799,7 +1799,7 @@ typische Muster eleganter** auszudrücken.
 * ✅ **Motivation:** String Interpolation erhöht enorm die **Lesbarkeit und Wartbarkeit** von Code, der Strings
   zusammenbaut. Es rückt die statischen und dynamischen Teile näher zusammen, ähnlich wie es in vielen anderen
   Sprachen (z.B. JavaScript ES6, Python f-strings) möglich ist. Fehler wie falsche Format-Index-Zahlen werden vermieden,
-  und man kann direkt im Code sehen, was in den String einflie sst. Für Lokalisierung oder Logging ist das hilfreich.
+  und man kann direkt im Code sehen, was in den String einfliesst. Für Lokalisierung oder Logging ist das hilfreich.
   Letztlich ist es syntaktischer Zucker, der aber Code deutlich aufräumt. Zusammen mit verbesserter Formatierung (man
   kann in Klammern auch `:` für Formatstring nutzen, z.B. DateTime Format, Zahlenformat etc.), deckt es alles ab, was
   string.Format konnte, aber eben kompakter und typischerweise inlined.
@@ -1873,7 +1873,7 @@ typische Muster eleganter** auszudrücken.
   immens beliebt.
 * ⚠️ **Stolperfallen:** `nameof` muss ein gültiges Symbol kennen – es kann nicht irgendeinen Ausdruck nehmen. Z.B.
   `nameof(1+2)` geht nicht, weil 1+2 kein Symbol. Aber `nameof(Kunde.Id)` geht, `nameof(kundeInstanz.Id)` geht auch,
-  aber zur Compilezeit wird Typ verwendet. Muss man nur wissen. Au sserdem generiert es genau den Bezeichner, nicht etwa
+  aber zur Compilezeit wird Typ verwendet. Muss man nur wissen. Ausserdem generiert es genau den Bezeichner, nicht etwa
   den kompletten Pfad. `nameof(NamespaceA.NamespaceB.ClassX)` gibt "ClassX". Das reicht aber meist. In generischen
   Typen: `nameof(List<int>)` -> "List\`1" (inkl. Backtick syntaktisch, also man sieht generische Arity). Aber das ist
   selten Problem.
@@ -1978,7 +1978,7 @@ typische Muster eleganter** auszudrücken.
   mit initializer definieren und muss keinen custom getter schreiben.
 * ⚠️ **Stolperfallen:** Reihenfolge: Feld-/Property-Initialisierer laufen vor dem Konstruktor. Wenn man im Konstruktor
   denselben Prop-Wert überschreibt, hat der Konstruktor last say. Das muss man im Kopf haben, aber analog zu
-  Feldinitialisierer. Au sserdem, get-only mit initializer ist nach Konstruktion unveränderlich – gut, aber man muss
+  Feldinitialisierer. Ausserdem, get-only mit initializer ist nach Konstruktion unveränderlich – gut, aber man muss
   wissen, dass man die auch in Konstruktor nicht mehr ändern kann (in C# 6 war es sogar nicht erlaubt, in Ctor zu
   setzen; ab C# 7.2 oder so durfte man im Ctor get-only noch setzen *wenn* Autoprop initializer, unsicher – nein,
   get-only autoprop kann in C# 6 nur im initializer gesetzt werden und ist damit truly read-only nach type init).
@@ -2141,9 +2141,9 @@ Abstraktionen (Pattern Matching ähnlich funktionaler Sprachen).
   können ein `Deconstruct(out ...)` definieren, sodass man sie per `var (...) = obj;` auseinandernehmen kann. Z.B. kann
   man Koordinaten-Klasse Deconstruct definieren, und dann `var (xx, yy) = myPoint;`. Das fördert ein **leichtes
   Aufteilen** von Daten. Namensgebung in Tuples macht Code lesbarer als Item1, Item2.
-* ⚠️ **Stolperfallen:** Tuples sind Werttypen – Kopieren von gro ssen Tuples kann Overhead bedeuten (aber meist klein).
+* ⚠️ **Stolperfallen:** Tuples sind Werttypen – Kopieren von grossen Tuples kann Overhead bedeuten (aber meist klein).
   Named Elements in Tuples sind nur zur Compilezeit – der IL-Typ kennt sie nur als Item1 etc., aber der Compiler mappt
-  Namen auf Position. Das hei sst z.B. Method signature returning (int max, int min) und capturing as (low, high) ist
+  Namen auf Position. Das heisst z.B. Method signature returning (int max, int min) und capturing as (low, high) ist
   okay – Names sind keine Teil der method signature (sie sind in Metadata als Hint, aber ignoriert beim Type identity).
   Also man kann Names beliebig umbenennen beim Assign. Nur Anzahl und Typen müssen passen. Minor: Overuse von Tuples
   kann den Code etwas kryptisch machen, besser gezielt einsetzen.
@@ -2193,7 +2193,7 @@ Abstraktionen (Pattern Matching ähnlich funktionaler Sprachen).
 * ⚠️ **Stolperfallen:** In C# 7.0 war Pattern Matching noch begrenzt: Nur Type Pattern und im switch auch konstante
   Muster. Später in C# 8+ kamen weitere Patterns (Property patterns, tuple patterns, etc.). Also C# 7 konnte z.B. noch
   keine List deconstruction Patterns. Aber die Grundlagen kann man mischen: Der `when`-Guard im switch war noch nötig
-  für zusätzliche Bed. Au sserden: Pattern Matching in switch erfordert Switch-Fallabdeckung, aber da oft Typhierarchie,
+  für zusätzliche Bed. Ausserden: Pattern Matching in switch erfordert Switch-Fallabdeckung, aber da oft Typhierarchie,
   es war manchmal tricky.
 * 🎓 **Lehr-Hinweise:** Zeigen Sie `if(o is Kreis k)` vs altes `if(o is Kreis) { Kreis k=(Kreis)o; ... }`. Dann
   `switch(shape) { case Kreis k: ...; case Rechteck r when r.Breite==r.Hoehe: ...; default: ...}`. Studierende werden
@@ -2245,10 +2245,10 @@ Abstraktionen (Pattern Matching ähnlich funktionaler Sprachen).
   Die lokale Funktion `LocalAdd` ist nur in Outer sichtbar. Sie kann auf Variablen aus Outer zugreifen (Closures ähnlich
   Lambdas). Anders als Lambdas können lokale Funktionen auch Generics sein, Iteratoren (yield) oder async – flexible.
   Und sie haben keinen Overhead eines Delegate (wenn nicht gebraucht als Delegate).
-* ✅ **Motivation:** Erlaubt **strukturieren von Code** ohne die Sichtbarkeit zu vergrö ssern. Früher hat man oft private
+* ✅ **Motivation:** Erlaubt **strukturieren von Code** ohne die Sichtbarkeit zu vergrössern. Früher hat man oft private
   Hilfsmethoden in der Klasse erstellt, die aber nur von einer Methode genutzt wurden – jetzt kann man sie direkt dort
   definieren, wo gebraucht. Erhöht Kapselung und Lesbarkeit (Hilfsfunktionen tauchen im globalen Scope nicht auf). Au
-  sserdem kann man rekursive lokale Hilfsfunktionen definieren, was mit Lambdas unschön war (sich selbst referenzieren
+ sserdem kann man rekursive lokale Hilfsfunktionen definieren, was mit Lambdas unschön war (sich selbst referenzieren
   in Lambda war komplexer). Generell, es ist syntactic sugar um methodische Abstraktion auf Block-Ebene zu erlauben.
 * ⚠️ **Stolperfallen:** Die lokalen Funktionen folgen scoping – Name collisions mit outer variables können. Und da sie
   auf Outer-Vars zugreifen können, besteht analog zu Lambdas das Capturing. Aber da es im selben Stackframe passiert (
@@ -2311,13 +2311,13 @@ Abstraktionen (Pattern Matching ähnlich funktionaler Sprachen).
 
   ```csharp
   dict.TryGetValue(key, out _); 
-  // out _ hei sst: Wert wird verworfen, uns interessiert nur bool-Erfolg
+  // out _ heisst: Wert wird verworfen, uns interessiert nur bool-Erfolg
   ```
 
   Oder in Patterns `if(obj is Person _)` – hier \_ matcht Person, aber ignoriert Zuweisung (d.h. einfach nur Typcheck).
 * ✅ **Motivation:** Out-Var: **Scope-Verkleinerung** und Syntax-Kürzung. Spart eine Zeile und potential for misuse (
   manche haben out var vor if deklariert und dann versehentlich vor if genutzt obwohl TryParse fail). Now it's nicely
-  limited. Discards: Verdeutlichen, dass wir den Wert nicht brauchen – keine unnötige Var. Und der Compiler wei ss, `_`
+  limited. Discards: Verdeutlichen, dass wir den Wert nicht brauchen – keine unnötige Var. Und der Compiler weiss, `_`
   wird nicht genutzt, kann vllt. optimieren oder zumindest Warnungen quellenahe suppressed.
 * ⚠️ **Stolperfallen:** Out-var Variation: Der Gültigkeitsbereich der out-Var ist ab dem Aufruf-Statement bis Ende
   Block. Muss man wissen bei Namensgleichheit etc. Aber trivial. Discard: `_` kann beliebig oft benutzt werden (jedes
@@ -2362,12 +2362,12 @@ Performance, Unsafe-Code), aber werden hier der Kürze halber nicht im Detail au
 
 *Veröffentlicht mit .NET Core 3.0 und C# 8 Compiler (VS 2019)*
 
-**Überblick:** C# 8.0 führte mehrere gro sse Features ein, allen voran **Nullable Reference Types** (NRT) – eine
+**Überblick:** C# 8.0 führte mehrere grosse Features ein, allen voran **Nullable Reference Types** (NRT) – eine
 drastische Änderung, um NullReferenceExceptions bereits zur Compilezeit zu erkennen. Daneben kamen **Async Streams** (
 IAsyncEnumerable + `await foreach`), **Default Interface Methods** (Standardimplementierungen in Interfaces), **Pattern
 Matching Erweiterungen** (Switch Expressions, Property Patterns, Tuple Patterns, Positional Patterns), **using
 Declarations** (kurze Ressourcennutzung), **Indices und Ranges** (`^`-Index von hinten, `x..y` Slices), *
-*Null-Coalescing Assignment** (`??=`), u.a. Au sserdem wurde C# 8 an .NET Core gebunden – manche Features funktionieren
+*Null-Coalescing Assignment** (`??=`), u.a. Ausserdem wurde C# 8 an .NET Core gebunden – manche Features funktionieren
 nur dort (z.B. Default Interface). Insgesamt macht C# 8.0 die Sprache nochmals vielseitiger, von besserer
 Null-Sicherheit bis hin zu neuen Paradigmen wie Streams und patternbasiertes Programmieren.
 
@@ -2375,7 +2375,7 @@ Null-Sicherheit bis hin zu neuen Paradigmen wie Streams und patternbasiertes Pro
 
 * 📝 **Beschreibung:** Mit NRT wurde das C#-Typensystem erweitert, Referenztypen auch als "nullable" oder "non-nullable"
   zu differenzieren **auf Source-Ebene**. Konkret: In C# 8 ist per Option ein deklarierter Referenztyp wie `string` nun
-  standardmä ssig als "NonNull" betrachtet – man sollte ihm keinen null zuweisen. Will man ausdrücken, dass er null sein
+  standardmässig als "NonNull" betrachtet – man sollte ihm keinen null zuweisen. Will man ausdrücken, dass er null sein
   darf, markiert man ihn mit `?`, z.B. `string? name`. Der Compiler warnt nun, wenn man versucht, einer NonNull-Variable
   null zuzuweisen oder wenn man eine Nullable-Var verwendet ohne Nullcheck. Beispiel:
 
@@ -2394,17 +2394,17 @@ Null-Sicherheit bis hin zu neuen Paradigmen wie Streams und patternbasiertes Pro
   *opt-in* pro Projekt oder Datei (nullable enable).
 * ✅ **Motivation:** Der berüchtigte *"billion-dollar mistake"* NullReferenceException ist die häufigste Exception in
   .NET. NRT liefert ein **statisches Analysetool** dagegen: Entwickler sehen beim Kompilieren, wo potentielle Nullrefs
-  drohen. Endziel: Besser dokumentierter Code (man sieht `Type?` und wei ss, hier kann null kommen), weniger Nullchecks
+  drohen. Endziel: Besser dokumentierter Code (man sieht `Type?` und weiss, hier kann null kommen), weniger Nullchecks
   zur Laufzeit (nur wo nötig) und generell robustere Software. Anders als viele statisch typed languages, hatte C# bis
   dahin keine Möglichkeit klar anzugeben, ob z.B. eine Methode `string GetName()` null zurückgeben könnte oder nicht.
   Nun kann man `string? GetName()` schreiben, was dem Aufrufer signalisiert, Achtung, null möglich, bitte prüfen. Das
-  ist ein gro sser Gewinn in Selbstdokumentation und Vermeiden von Bugs.
+  ist ein grosser Gewinn in Selbstdokumentation und Vermeiden von Bugs.
 * ⚠️ **Stolperfallen:** Es ist **kein Laufzeit-Feature** – d.h. man kann trotzdem null in NonNull reinschmuggeln via
   Unboxing, Reflection, oder Abschalten der Warnings. Der Schutz ist nicht 100% Garant, aber praktischer. Altes Code hat
   das Problem, dass alle Referenzen erst als NonNull gelten (oder als Nullable?), weshalb es Breaking wäre; daher ist es
   opt-in. Beim Mischen von Code mit und ohne NRT muss man auf attributbasierte Nullability (der Compiler fügt
   `NullableContext` und `[MaybeNull]` etc. im Metadata hinzu). Das kann kompliziert sein. Im Alltagsgebrauch: anfangs
-  viele Warnungen in gro ssem Projekt, muss man eventuell quellcode adaptieren (z.B. propertien mit `= null!`
+  viele Warnungen in grossem Projekt, muss man eventuell quellcode adaptieren (z.B. propertien mit `= null!`
   initialisieren um dem Compiler "ja ist später gesetzt" zu signalisieren). Das `!`-Operator (Null-Forgiving, e.g. `s!`)
   existiert, um bewusst dem Compiler zu sagen "hier bin ich sicher, dass nicht null" (unterdrückt Warnung) – sollte
   sparsam verwendet werden und je mit guten Grund.
@@ -2428,7 +2428,7 @@ Null-Sicherheit bis hin zu neuen Paradigmen wie Streams und patternbasiertes Pro
   if(string.IsNullOrEmpty(eingabe)) {
       Console.WriteLine("Keine Eingabe");
   } else {
-      // Hier wei ss der Compiler eingabe ist nicht null
+      // Hier weiss der Compiler eingabe ist nicht null
       Console.WriteLine($"Eingabe hat {eingabe.Length} Zeichen");
   }
   ```
@@ -2436,7 +2436,7 @@ Null-Sicherheit bis hin zu neuen Paradigmen wie Streams und patternbasiertes Pro
   Ohne NRT würde man vielleicht erst bei Laufzeit NullRef kriegen, wenn man `.Length` auf null macht. Mit NRT warnt der
   Compiler sogar schon bei `Console.WriteLine(eingabe.Length)` falls man die Nullprüfung weglässt. Das zwingt einen,
   bewusst Null abzufangen (wie oben).
-  Grö sseres Beispiel:
+  Grösseres Beispiel:
 
   ```csharp
   public Person? Suche(string name) { ... } // kann null zurückgeben
@@ -2473,7 +2473,7 @@ Null-Sicherheit bis hin zu neuen Paradigmen wie Streams und patternbasiertes Pro
   entweder alle Ergebnisse sammeln müssen (ineffizient in memory) oder event/callback-basiert Streams verarbeitet. Jetzt
   kann man *pull-based*, asynchron auf eine Datenquelle zugreifen. Das Align mit `yield return` und `await` – man kann
   also in einer Methode asynchron Daten generieren (warten, dann yield, dann wieder). Szenarien: Live-Datenfeeds (z.B.
-  UI-Echtzeitupdates), gro sse Datenmengen streamen, reaktive Programmierung. Es ist integraler Teil von gRPC and
+  UI-Echtzeitupdates), grosse Datenmengen streamen, reaktive Programmierung. Es ist integraler Teil von gRPC and
   SignalR in .NET (Hub streaming).
 * ⚠️ **Stolperfallen:** IAsyncEnumerable muss per `await foreach` enumeriert werden (man kann es auch von Hand, aber
   unschön). Braucht .NET Core 3+ typically. Bei Abbruch (z.B. break aus Loop oder Cancel) sollte man CancelationToken an
@@ -2571,7 +2571,7 @@ Null-Sicherheit bis hin zu neuen Paradigmen wie Streams und patternbasiertes Pro
   Implementation verwendet.
   In .NET libs hat man das genutzt, um z.B. IEnumerable<T>.GetEnumeratorAsync optional zu machen (Beispiel, nicht 100%
   real).
-  Das Feature erfordert gutes Verständnis wann einzusetzen (nicht übermä ssig, sonst lieber abstract classes).
+  Das Feature erfordert gutes Verständnis wann einzusetzen (nicht übermässig, sonst lieber abstract classes).
 
 ### Weitere Pattern-Matching Erweiterungen (Switch Expressions, Property Patterns, etc.)
 
@@ -2636,7 +2636,7 @@ Null-Sicherheit bis hin zu neuen Paradigmen wie Streams und patternbasiertes Pro
       < 0 => "negativ",
       0 => "null",
       > 0 and <= 10 => "klein",
-      > 10 => "gro ss"
+      > 10 => "gross"
   };
   ```
 
