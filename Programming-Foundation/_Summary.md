@@ -8,42 +8,42 @@ Nachfolgend eine kurze Zusammenfassung der Elemente im Ordner „Programming-Fou
   → [Action-Explanation](Action-Explanation)
 
 - Binary-Search-Tree.md – Einführung in Bäume und Binärbäume, Operationen (Suchen/Einfügen/Löschen), Traversierungen, Komplexität und Anwendungsfälle.  
-  → [Binary-Search-Tree](Binary-Search-Tree)
+  → [Binary-Search-Tree](https://github.com/jpp7/ZbW.CodeSnippets/wiki/https://github.com/jpp7/ZbW.CodeSnippets/wiki/Binary-Search-Tree)
 
 - Datentyp–Datenstruktur–Algorithmus.md – Abgrenzung und Zusammenspiel von Datentypen, Datenstrukturen und Algorithmen; Fokus auf „Was“ vs. „Wie“.  
-  → [Datentyp–Datenstruktur–Algorithmus](Datentyp–Datenstruktur–Algorithmus)
+  → [Datentyp–Datenstruktur–Algorithmus](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Datentyp–Datenstruktur–Algorithmus)
 
 - Dereferenzierung.md – Was bedeutet Dereferenzierung? Unterschiede zwischen Jagged Arrays (`int[][]`) und mehrdimensionalen Arrays (`int[,]`) bzgl. Speicherzugriff, Performance und Flexibilität.  
-  → [Dereferenzierung](Dereferenzierung)
+  → [Dereferenzierung](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Dereferenzierung)
 
 - Fibonacci-Zahlen.md – Einführung in die Fibonacci-Folge, Beispiele aus Natur und Technik, typische Anwendungen (u. a. Informatik/Optimierung).  
-  → [Fibonacci-Zahlen](Fibonacci-Zahlen)
+  → [Fibonacci-Zahlen](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Fibonacci-Zahlen)
 
 - Hashtable-Prinzippien.md – Grundlagen von Hashtabellen, Hashfunktion, Buckets, Kollisionsstrategien (u. a. Open Addressing/Chaining) mit C#-Skizzen.  
-  → [Hashtable-Prinzippien](Hashtable-Prinzippien)
+  → [Hashtable-Prinzippien](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Hashtable-Prinzippien)
 
 - Huffmann-Tree.md – Huffman-Codierung zur verlustfreien Kompression: Algorithmus-Schritte, Baumaufbau, Beispielkodierung.  
-  → [Huffmann-Tree](Huffmann-Tree)
+  → [Huffmann-Tree](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Huffmann-Tree)
 
 - Jagged-Array.md – Erklärung, Initialisierung und Iteration von Jagged Arrays; Vor- und Nachteile im Vergleich zu regulären mehrdimensionalen Arrays.  
-  → [Jagged-Array](Jagged-Array)
+  → [Jagged-Array](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Jagged-Array)
 
 - RedBlack-Tree.md – Regeln, Rotationen und Invarianten des Rot-Schwarz-Baums; garantierte O(log n) für Suchen/Einfügen/Löschen, typische Einsatzgebiete.  
-  → [RedBlack-Tree](RedBlack-Tree)
+  → [RedBlack-Tree](https://github.com/jpp7/ZbW.CodeSnippets/wiki/RedBlack-Tree)
 
 - Sprachfeatures-chronologisch-nach-Version.md – Chronologische Liste von Sprachfeatures (z. B. C#) nach Version.  
-  → [Sprachfeatures-chronologisch-nach-Version](Sprachfeatures-chronologisch-nach-Version)
+  → [Sprachfeatures-chronologisch-nach-Version](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Sprachfeatures-chronologisch-nach-Version)
 
 - Sprachfeatures-chronologisch-nach-Version-mit-Beschreibung.md – Wie oben, jedoch mit erklärenden Beschreibungen und Kontext zu den Features.  
-  → [Sprachfeatures-chronologisch-nach-Version-mit-Beschreibung](Sprachfeatures-chronologisch-nach-Version-mit-Beschreibung)
+  → [Sprachfeatures-chronologisch-nach-Version-mit-Beschreibung](Shttps://github.com/jpp7/ZbW.CodeSnippets/wiki/prachfeatures-chronologisch-nach-Version-mit-Beschreibung)
 
 - Stack-Heap-einfach-erklärt.md – Stack vs. Heap verständlich erklärt: Lebensdauer, Geschwindigkeit, Speicherort; anschauliche Analogien und Merksätze.  
-  → [Stack-Heap-einfach-erklärt](Stack-Heap-einfach-erklärt)
+  → [Stack-Heap-einfach-erklärt](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Stack-Heap-einfach-erklärt)
 
 - Stack-vs-Heap.md – Detaillierter Vergleich von Stack und Heap in C#: Verwendung, Verwaltung, Vor- und Nachteile, Beispiele.  
-  → [Stack-vs-Heap](Stack-vs-Heap)
+  → [Stack-vs-Heap](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Stack-vs-Heap)
 
 - Stack-vs-Heap-und-warum-heissen-beide-Heap.md – Klärung der Begriffe und Namensverwechslungen; warum „Heap“ in unterschiedlichen Kontexten unterschiedlich verwendet wird.  
-  → [Stack-vs-Heap-und-warum-heissen-beide-Heap](Stack-vs-Heap-und-warum-heissen-beide-Heap)
+  → [Stack-vs-Heap-und-warum-heissen-beide-Heap](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Stack-vs-Heap-und-warum-heissen-beide-Heap)
 
 Hinweis: Diese Übersicht fasst nur die wichtigsten Punkte pro Seite zusammen. Für Details bitte den jeweiligen Link öffnen.
