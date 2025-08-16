@@ -1,6 +1,7 @@
 Sidebar
 
 [Programming-Foundation](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Programming-Foundation)
+- [GitHub-Crashkurs](https://github.com/jpp7/ZbW.CodeSnippets/wiki/GitHub-Crashkurs)
 - [Action Explanation](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Action-Explanation)
 - [Binary Search Tree](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Binary-Search-Tree)
 - [Datentyp-Datenstruktur-Algorithmus](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Datentyp–Datenstruktur–Algorithmus)
