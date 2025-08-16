@@ -138,7 +138,66 @@ git checkout main
 
 ------------------------------------------------------------------------
 
+## 9. Bestehendes Repository klonen (lokal arbeiten)
+
+``` bash
+# Repo von GitHub lokal klonen (liest die URL aus der grünen "Code"-Schaltfläche)
+git clone https://github.com/USERNAME/REPO.git
+
+# In den Projektordner wechseln
+cd REPO
+
+# Prüfen, welche Remote-URL gesetzt ist
+git remote -v
+```
+
+Tipp:
+
+- Falls mit SSH gearbeitet wird: `git@github.com:USERNAME/REPO.git` verwenden und SSH-Key in GitHub hinterlegen.
+- Falls HTTPS + Token: Bei Aufforderung PAT statt Passwort eingeben.
+
+------------------------------------------------------------------------
+
+## 10. Pull Request (PR) – Schritt für Schritt
+
+``` bash
+# 1) Sicherstellen, dass du auf main bist und aktuell
+git checkout main
+git pull
+
+# 2) Feature-Branch erstellen
+git checkout -b feature/beschreibung
+
+# 3) Änderungen machen, testen und committen
+git add .
+git commit -m "feat: kurze, klare Beschreibung"
+
+# 4) Branch pushen
+git push -u origin feature/beschreibung
+```
+
+Weiter auf GitHub (Web):
+
+1) Wechsle zum Repo → „Compare & pull request“ → Titel & Beschreibung ausfüllen.
+2) Reviewer zuweisen, Checks abwarten, Kommentare adressieren.
+3) Merge (Squash/merge oder normal), Branch optional löschen.
+
+Mini-Hinweis zu Konflikten:
+
+- Beim PR: GitHub zeigt Konflikte an. Lokal lösen mit
+  ```bash
+  git checkout feature/beschreibung
+  git fetch origin
+  git merge origin/main   # Konflikte lösen, Dateien anpassen
+  git add <gelöste-Dateien>
+  git commit              # Merge-Commit
+  git push
+  ```
+- Alternativ Rebase: `git rebase origin/main` (nur nutzen, wenn Team ok).
+
 ## 🎥 Video-Empfehlung
 
 [Git & GitHub Crashkurs für Anfänger (Deutsch, 2h, super
 erklärt)](https://www.youtube.com/watch?v=0fKg7e37bQE)
+
+------------------------------------------------------------------------
