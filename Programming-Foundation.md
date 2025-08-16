@@ -1,4 +1,4 @@
-[Zur Übersicht der Inhalte](_Summary.md)
+[Zur Übersicht der Inhalte](_Summary)
 
 ## Einführung in Lineare Datenstrukturen
 

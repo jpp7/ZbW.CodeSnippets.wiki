@@ -2,7 +2,7 @@ Sidebar
 
 [Git](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Git)
 - [GitHub-Crashkurs](https://github.com/jpp7/ZbW.CodeSnippets/wiki/GitHub-Crashkurs)
----
+
 [Programming-Foundation](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Programming-Foundation)
 - [Action Explanation](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Action-Explanation)
 - [Binary Search Tree](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Binary-Search-Tree)
@@ -18,4 +18,3 @@ Sidebar
 - [Stack und Heap einfach erklört](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Stack-Heap-einfach-erklärt)
 - [Stack vs Heap und warum heissen beide Heap](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Stack-vs-Heap-und-warum-heissen-beide-Heap)
 - [Stack vs Heap](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Stack-vs-Heap)
----
