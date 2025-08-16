@@ -1,0 +1,10 @@
+# Übersicht: Git (Inhalte)
+
+Erstellt am: 2025-08-16
+
+Kurze Zusammenfassung der Elemente im Ordner „Git“. Jede Zeile verlinkt direkt auf die entsprechende Seite.
+
+- GitHub-Crashkurs.md – Kompakter Einstieg in Git & GitHub: Setup, erster Commit & Push, typischer Workflow, Branching, PRs, häufige Fehler und Tipps.  
+  → [GitHub-Crashkurs](GitHub-Crashkurs.md)
+
+Hinweis: Diese Übersicht fasst nur die wichtigsten Punkte pro Seite zusammen. Für Details bitte den jeweiligen Link öffnen.
