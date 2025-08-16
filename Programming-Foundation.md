@@ -1,4 +1,4 @@
-[Zur Übersicht der Inhalte](_Summary)
+[Zur Übersicht der Inhalte](https://github.com/jpp7/ZbW.CodeSnippets/wiki/_Programming-Foundation)
 
 ## Einführung in Lineare Datenstrukturen
 

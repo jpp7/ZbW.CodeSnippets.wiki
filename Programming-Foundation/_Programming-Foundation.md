@@ -5,10 +5,10 @@ Erstellt am: 2025-08-16
 Nachfolgend eine kurze Zusammenfassung der Elemente im Ordner „Programming-Foundation“. Jede Zeile verlinkt direkt auf die entsprechende Seite.
 
 - Action-Explanation.md – Erklärung des Action-Delegaten (Action<T1, T2?>), optionalen Parametern und Einsatz als „Step“-Callback z. B. in Sortieralgorithmen; inkl. Bubble-Sort-Beispiel.  
-  → [Action-Explanation](Action-Explanation)
+  → [Action-Explanation](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Action-Explanation)
 
 - Binary-Search-Tree.md – Einführung in Bäume und Binärbäume, Operationen (Suchen/Einfügen/Löschen), Traversierungen, Komplexität und Anwendungsfälle.  
-  → [Binary-Search-Tree](https://github.com/jpp7/ZbW.CodeSnippets/wiki/https://github.com/jpp7/ZbW.CodeSnippets/wiki/Binary-Search-Tree)
+  → [Binary-Search-Tree](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Binary-Search-Tree)
 
 - Datentyp–Datenstruktur–Algorithmus.md – Abgrenzung und Zusammenspiel von Datentypen, Datenstrukturen und Algorithmen; Fokus auf „Was“ vs. „Wie“.  
   → [Datentyp–Datenstruktur–Algorithmus](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Datentyp–Datenstruktur–Algorithmus)
