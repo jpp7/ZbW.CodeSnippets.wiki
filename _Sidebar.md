@@ -10,6 +10,7 @@ Sidebar
 - [Dereferenzierung](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Dereferenzierung)
 - [Fibonacci-Zahlen](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Fibonacci-Zahlen)
 - [Hash‑Tabellen – Prinzipien und Implementierung](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Hashtable-Prinzippien)
+- [Hashverfahren](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Hashverfahren)
 - [Huffmann Tree](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Huffmann-Tree)
 - [Jagged Arrays](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Jagged-Array)
 - [RedBlack Tree](https://github.com/jpp7/ZbW.CodeSnippets/wiki/RedBlack-Tree)
