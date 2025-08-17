@@ -23,7 +23,7 @@ Nachfolgend eine kurze Zusammenfassung der Elemente im Ordner „Programming-Fou
   → [Hashtable-Prinzippien](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Hashtable-Prinzippien)
 
 - Hashtableverfahren.md – Grundlagen von Hashtabellen, Hashfunktion, Buckets, Kollisionsstrategien.  
-  → [Hashtableverfahren](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Hashtableverfahren)
+  → [Hashtableverfahren](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Hashverfahren)
 
 - Huffmann-Tree.md – Huffman-Codierung zur verlustfreien Kompression: Algorithmus-Schritte, Baumaufbau, Beispielkodierung.  
   → [Huffmann-Tree](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Huffmann-Tree)
