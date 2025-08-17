@@ -22,6 +22,9 @@ Nachfolgend eine kurze Zusammenfassung der Elemente im Ordner „Programming-Fou
 - Hashtable-Prinzippien.md – Grundlagen von Hashtabellen, Hashfunktion, Buckets, Kollisionsstrategien (u. a. Open Addressing/Chaining) mit C#-Skizzen.  
   → [Hashtable-Prinzippien](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Hashtable-Prinzippien)
 
+- Hashtable-Prinzippien.md – Grundlagen von Hashtabellen, Hashfunktion, Buckets, Kollisionsstrategien (u. a. Open Addressing/Chaining) mit C#-Skizzen.  
+  → [Hashtableverfahren](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Hashtableverfahren)
+
 - Huffmann-Tree.md – Huffman-Codierung zur verlustfreien Kompression: Algorithmus-Schritte, Baumaufbau, Beispielkodierung.  
   → [Huffmann-Tree](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Huffmann-Tree)
 
