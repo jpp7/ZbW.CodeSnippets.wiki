@@ -79,7 +79,7 @@ Wert : 4467   —    —   1922  5284   —    —    —   873   3051   6379
 **Beschreibung:**  
 Beim doppelten Hashing wird nicht nur ein Index berechnet, sondern auch eine zweite Hashfunktion bestimmt die
 Schrittweite.  
-Das reduziert das Problem der „Clusterbildung“ und sorgt für eine gleichmäßigere Verteilung.  
+Das reduziert das Problem der „Clusterbildung“ und sorgt für eine gleichmässigere Verteilung.  
 Es gilt aber: Man benötigt zwei gute Hashfunktionen und die Berechnung ist etwas teurer.
 
 ### Beispiel
@@ -121,12 +121,12 @@ Wert :   —    —    —    —    —    —    —   1922  873   —    —
 
 - Kollisionstrategie: Wann was?
     - Geschlossene Adressierung (Chaining):
-        -
+      -
             + Einfach, Löschungen trivial, robust bei hoher Last.
         - − Zusätzlicher Speicher (Zeiger/Listen), cache‑unfreundlicher.
         - Empfehlung: Standardwahl, wenn Einfachheit und korrekte Löschung wichtig sind.
     - Offene Adressierung:
-        -
+      -
             + Alles im Array (speicher‑/cache‑freundlich), oft sehr schnell bei moderater Last.
         - − Sensibel auf α, Löschung erfordert Tombstones und gelegentliche Bereinigung.
         - Empfehlung: Performance‑kritisch und kontrollierte Last → doppeltes Hashing oder (vorsichtig) quadratische

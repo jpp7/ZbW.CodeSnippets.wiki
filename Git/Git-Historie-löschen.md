@@ -70,7 +70,7 @@ git commit -m "Initialer Commit nach History-Reset"
 git branch -D main
 ```
 
-- Falls dein Standard-Branch anders heißt (z. B. `master`), passe den Namen an.
+- Falls dein Standard-Branch anders heisst (z. B. `master`), passe den Namen an.
 
 5) Orphan-Branch in `main` umbenennen
 

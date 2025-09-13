@@ -109,7 +109,7 @@ git checkout main
 ## 7. Häufige Fehler & Lösungen
 
 - ❌ `error: src refspec master does not match any`\
-  → Lösung: Branch heißt `main`, nicht `master`.
+  → Lösung: Branch heisst `main`, nicht `master`.
   `git push -u origin main`
 
 - ❌ `error: failed to push some refs`\

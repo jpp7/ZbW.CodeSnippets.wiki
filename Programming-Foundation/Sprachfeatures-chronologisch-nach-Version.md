@@ -44,7 +44,7 @@ class Auto
 ### 🔹 Zugriffsmodifizierer
 
 📝 Beschreibung: Bestimmen, wer auf ein Feld oder eine Methode zugreifen darf (z. B. nur intern, innerhalb der Klasse
-oder von außen).
+oder von aussen).
 
 ✅ Motivation: Steuerung der Sichtbarkeit und Kapselung von Codebestandteilen
 
@@ -528,7 +528,7 @@ object value = 42;
 switch (value)
 {
     case int i when i > 40:
-        Console.WriteLine("Große Zahl");
+        Console.WriteLine("Grosse Zahl");
         break;
     case string s:
         Console.WriteLine($"String: {s}");
