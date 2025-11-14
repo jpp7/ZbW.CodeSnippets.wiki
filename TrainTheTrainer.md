@@ -17,13 +17,13 @@ Miro finde ich besonders geeignet für Reviews oder Gruppenarbeiten, weil alle g
 können. Es eignet sich auch gut, um zu Beginn eines Kurses die Teilnehmenden abzuholen und ihre Erwartungen sichtbar zu
 machen.
 
-Früher wollte ich ein möglichst vollständig digitalisiertes Zuhause. Heute, wenn ich sehe, wie viel Zeit meine Kinder am
-Handy verbringen, bin ich deutlich kritischer gegenüber einer rein digitalen Arbeitsweise. Mir ist wichtig, Menschen
-aktiv abzuholen und nicht alles nur über Bildschirme laufen zu lassen.
-
 Scannt den folgenden QR-Code, um direkt zum Miroboard zu gelangen:
 
 ![QR-Code zum Miroboard](miroboard-qr.png)
+
+Früher wollte ich ein möglichst vollständig digitalisiertes Zuhause. Heute, wenn ich sehe, wie viel Zeit meine Kinder am
+Handy verbringen, bin ich deutlich kritischer gegenüber einer rein digitalen Arbeitsweise. Mir ist wichtig, Menschen
+aktiv abzuholen und nicht alles nur über Bildschirme laufen zu lassen.
 
 # Informationen verbreiten
 
