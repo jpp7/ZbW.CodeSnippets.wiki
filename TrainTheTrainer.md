@@ -21,7 +21,7 @@ Scannt den folgenden QR-Code, um direkt zum Miroboard zu gelangen:
 
 ![QR-Code zum Miroboard](miroboard-qr.png)
 
-Früher wollte ich ein möglichst vollständig digitalisiertes Zuhause. Heute, wenn ich sehe, wie viel Zeit meine Kinder am
+> Früher wollte ich ein möglichst vollständig digitalisiertes Zuhause. Heute, wenn ich sehe, wie viel Zeit meine Kinder am
 Handy verbringen, bin ich deutlich kritischer gegenüber einer rein digitalen Arbeitsweise. Mir ist wichtig, Menschen
 aktiv abzuholen und nicht alles nur über Bildschirme laufen zu lassen.
 
