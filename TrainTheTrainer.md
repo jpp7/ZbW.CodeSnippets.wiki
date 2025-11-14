@@ -11,7 +11,7 @@ Meine liebsten Werkzeuge sind:
 - Lucidchart
 - Miro
 
-# Kennenlernen
+# Resourcen aktivieren
 
 Miro finde ich besonders geeignet für Reviews oder Gruppenarbeiten, weil alle gleichzeitig und interaktiv daran arbeiten
 können. Es eignet sich auch gut, um zu Beginn eines Kurses die Teilnehmenden abzuholen und ihre Erwartungen sichtbar zu
@@ -24,3 +24,19 @@ aktiv abzuholen und nicht alles nur über Bildschirme laufen zu lassen.
 Scannt den folgenden QR-Code, um direkt zum Miroboard zu gelangen:
 
 ![QR-Code zum Miroboard](miroboard-qr.png)
+
+# Informationen verbreiten
+
+Ergänzend: Im Modul *Programming Foundation* verwende ich zum Beispiel Lego-Steine mit Schnüren, um verkettete Listen
+darzustellen, oder Lego-Platten, wenn wir über Arrays sprechen.  
+Das Feedback der Teilnehmenden ist sehr positiv: Sie können sich die Konzepte besser vorstellen und haben ein Erlebnis
+dazu.
+
+
+
+
+
+
+
+
+
