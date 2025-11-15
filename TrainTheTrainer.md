@@ -10,6 +10,7 @@ Meine liebsten Werkzeuge sind:
 - meine Entwicklungsumgebung
 - Lucidchart
 - Miro
+- Pluralsight (Meine Lernplattform)
 
 # Resourcen aktivieren
 
