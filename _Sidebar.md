@@ -1,10 +1,12 @@
 Sidebar
 
 [Git](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Git)
+
 - [GitHub-Crashkurs](https://github.com/jpp7/ZbW.CodeSnippets/wiki/GitHub-Crashkurs)
 - [Git-Historie löschen](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Git-Historie-löschen)
 
 [Programming-Foundation](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Programming-Foundation)
+
 - [Action Explanation](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Action-Explanation)
 - [Binary Search Tree](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Binary-Search-Tree)
 - [Datentyp-Datenstruktur-Algorithmus](https://github.com/jpp7/ZbW.CodeSnippets/wiki/Datentyp–Datenstruktur–Algorithmus)

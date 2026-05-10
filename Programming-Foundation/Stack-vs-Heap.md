@@ -1,6 +1,5 @@
 # Stack vs. Heap in C#
 
-
 ## 🧱 Stack
 
 **Definition:**  
@@ -16,10 +15,12 @@ Automatisch – Speicher wird beim Funktionsaufruf reserviert und beim Verlassen
 LIFO (Last-In, First-Out); der zuletzt reservierte Block wird zuerst freigegeben.
 
 **Vorteile:**
+
 - Schnelle Speicherzuweisung und -freigabe
 - Geringer Verwaltungsaufwand
 
 **Nachteile:**
+
 - Begrenzte Grösse → Gefahr von *Stack Overflow*
 - Nicht geeignet für grosse oder dynamisch benötigte Speicherbereiche
 
@@ -34,6 +35,7 @@ Der Heap ist ein Speicherbereich für dynamische Speicherzuweisungen.
 Speichert Objekte und Daten, deren Grösse oder Lebensdauer zur Kompilierzeit nicht bekannt ist.
 
 **Verwaltung:**
+
 - Manuell (z.B. `malloc/free` in C)
 - Oder automatisch durch Garbage Collector (z.B. in Java, C#)
 
@@ -41,10 +43,12 @@ Speichert Objekte und Daten, deren Grösse oder Lebensdauer zur Kompilierzeit ni
 Keine feste Struktur – Speicherblöcke können beliebig zugewiesen und freigegeben werden.
 
 **Vorteile:**
+
 - Flexibel
 - Geeignet für grosse und dynamische Datenstrukturen
 
 **Nachteile:**
+
 - Langsamere Speicherzuweisung im Vergleich zum Stack
 - Gefahr von Speicherlecks und Fragmentierung bei schlechter Verwaltung
 

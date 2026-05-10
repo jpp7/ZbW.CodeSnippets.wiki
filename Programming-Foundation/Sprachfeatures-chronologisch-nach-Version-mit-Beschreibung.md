@@ -511,7 +511,7 @@ brachten das Typsystem auf eine neue Stufe.
 
   Hier wird einer `Action<string>` (ein vordefinierter Delegate-Typ für Methoden ohne Rückgabewert mit einem
   string-Parameter) eine Methode zugewiesen, die keinen Namen hat. Anonyme Methoden können auf Variablen des umschlie
- ssenden Scopes zugreifen (**Closure** bilden). Allerdings war die Syntax noch etwas verboser als die später
+  ssenden Scopes zugreifen (**Closure** bilden). Allerdings war die Syntax noch etwas verboser als die später
   eingeführten Lambda-Ausdrücke.
 * ✅ **Motivation:** Anonyme Methoden vereinfachten den Umgang mit Delegates und Events enorm. In C# 1.0 musste man immer
   eigene Methoden definieren, um z.B. Event-Handler bereitzustellen, was zu „Methodenflut“ führen konnte, wenn Handler
@@ -689,7 +689,7 @@ multiparadigmatischen Kraftpaket.
   sollte es wissen (z.B. Memory-Analyse). Eine spezifische Stolperfalle: Lambdas können in LINQ zwei Bedeutungen haben –
   als Delegates (für LINQ to Objects) oder als Expression Trees (für LINQ to SQL). Ein Missverständnis ist, dass jeder
   Lambda ein Expression Tree sei – dem ist nicht so, nur wenn der zugewiesene Typ `Expression<...>` erwartet wird. Au
- sserdem können Lambdas in Debuggern schwerer zu lesen sein (Name generiert). Schliesslich kann **übermässiger
+  sserdem können Lambdas in Debuggern schwerer zu lesen sein (Name generiert). Schliesslich kann **übermässiger
   Lambda-Einsatz** den Code unübersichtlich machen, wenn Schachtelungen zu tief werden – wie immer gilt: lesbarer Code >
   cleverer Code.
 * 🎓 **Lehr-Hinweise:** Beginnen Sie mit einfachen Beispielen: Wandeln Sie eine Liste mit
@@ -1637,7 +1637,7 @@ der asynchrone Programmierung in .NET dramatisch vereinfachte und populär macht
   Der FilePath ist vollständig – kann Sicherheitsbedenken auslösen, wenn man Pfade in Logs haben will oder nicht (ggf.
   kann man per `Path.GetFileName` kürzen). Das MemberName liefert bei Properties den Property-Namen, bei Methoden den
   Namen, bei Asynclambdas wird's komplizierter (kann Compiler-generierte Namen liefern), aber in der Regel passt es. Au
- sserdem funktioniert CallerMemberName nicht bei parametrierter generischer Methode (dann spuckt es manchmal
+  sserdem funktioniert CallerMemberName nicht bei parametrierter generischer Methode (dann spuckt es manchmal
   Compiler-spezifische Namen). Aber in normaler Anwendung solide. Anders als generelle Reflection ist dies nur für
   Logging etc., nicht für Programmlogik – sollte man auch so einsetzen (z.B. nicht ControlFlow drauf bauen).
 * 🎓 **Lehr-Hinweise:** Am besten anhand eines simplen Logging-Methoden Beispiels demonstrieren. Schreiben Sie eine
@@ -2248,7 +2248,7 @@ Abstraktionen (Pattern Matching ähnlich funktionaler Sprachen).
 * ✅ **Motivation:** Erlaubt **strukturieren von Code** ohne die Sichtbarkeit zu vergrössern. Früher hat man oft private
   Hilfsmethoden in der Klasse erstellt, die aber nur von einer Methode genutzt wurden – jetzt kann man sie direkt dort
   definieren, wo gebraucht. Erhöht Kapselung und Lesbarkeit (Hilfsfunktionen tauchen im globalen Scope nicht auf). Au
- sserdem kann man rekursive lokale Hilfsfunktionen definieren, was mit Lambdas unschön war (sich selbst referenzieren
+  sserdem kann man rekursive lokale Hilfsfunktionen definieren, was mit Lambdas unschön war (sich selbst referenzieren
   in Lambda war komplexer). Generell, es ist syntactic sugar um methodische Abstraktion auf Block-Ebene zu erlauben.
 * ⚠️ **Stolperfallen:** Die lokalen Funktionen folgen scoping – Name collisions mit outer variables können. Und da sie
   auf Outer-Vars zugreifen können, besteht analog zu Lambdas das Capturing. Aber da es im selben Stackframe passiert (

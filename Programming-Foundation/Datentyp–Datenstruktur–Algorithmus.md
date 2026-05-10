@@ -3,6 +3,7 @@
 ## 1. Datentyp (engl. *data type*)
 
 Ein **Datentyp** beschreibt,
+
 * **welche Werte** in einem Programm vorkommen dürfen (z. B. `int`, `double`, `string`, `bool`),
 * **wie viel Speicher** sie belegen,
 * **welche elementaren Operationen** darauf erlaubt sind (addieren, vergleichen …).
@@ -14,18 +15,19 @@ Ein **Datentyp** beschreibt,
 ## 2. Datenstruktur (engl. *data structure*)
 
 Eine **Datenstruktur** legt fest,
+
 * **wie mehrere Werte** logisch **organisiert und verknüpft** werden,
 * **wie** man effizient **hinzufügen, suchen, löschen** kann.
 
-Beispiele  
+Beispiele
 
-| Struktur | Kurzcharakteristik | Typische Operationen |
-|----------|-------------------|----------------------|
-| Array    | feste Länge, Position → Index           | O(1) Zugriff per Index |
-| Liste    | dynamische Länge, Verkettung            | schnelles Einfügen am Ende |
-| Stack    | LIFO-Prinzip (Last In First Out)        | `Push`, `Pop`, `Peek` |
-| Baum     | hierarchisch, keine Zyklen              | Traversierung, Einfügen sortiert |
-| Hash-Map | Schlüssel → Wert, streut im Speicher    | O(1) Suche/Einfügen im Mittel |
+| Struktur | Kurzcharakteristik                   | Typische Operationen             |
+|----------|--------------------------------------|----------------------------------|
+| Array    | feste Länge, Position → Index        | O(1) Zugriff per Index           |
+| Liste    | dynamische Länge, Verkettung         | schnelles Einfügen am Ende       |
+| Stack    | LIFO-Prinzip (Last In First Out)     | `Push`, `Pop`, `Peek`            |
+| Baum     | hierarchisch, keine Zyklen           | Traversierung, Einfügen sortiert |
+| Hash-Map | Schlüssel → Wert, streut im Speicher | O(1) Suche/Einfügen im Mittel    |
 
 *Tabelle: Datenstrukturen und ihre Eigenschaften*
 
@@ -37,12 +39,14 @@ Ein **Algorithmus** ist ein **endlicher, eindeutiger, ausführbarer** Ablauf von
 der eine Aufgabe löst oder ein Problem beantwortet.
 
 Eigenschaften
+
 1. **Eingabe → Ausgabe** (liefert ein Ergebnis).
 2. **Deterministisch**: gleiche Eingabe ⇒ gleiche Schritte ⇒ gleiche Ausgabe.
 3. **Endlichkeit**: Er endet nach endlich vielen Schritten.
 4. **Effizienz**: messbar mit Laufzeit O(n) und Speicherbedarf.
 
 Beispiele
+
 * **Sortieren**: *Quicksort*, *Mergesort*, *Bubblesort* …
 * **Suchen**: *Binäre Suche*, *Depth-First Search* im Graphen.
 * **Verschlüsselung**: *AES*, *RSA*.
@@ -56,4 +60,5 @@ Beispiele
 3. **Algorithmen** arbeiten **auf** Datenstrukturen, um Aufgaben effizient zu lösen (z. B. „sortiere die Liste“).
 
 > **Analogie**  
-> *Datentyp* ≈ Baumaterial, *Datenstruktur* ≈ Architektur des Hauses, *Algorithmus* ≈ Bauplan-Ablauf, wie das Haus Schritt für Schritt errichtet wird.
+> *Datentyp* ≈ Baumaterial, *Datenstruktur* ≈ Architektur des Hauses, *Algorithmus* ≈ Bauplan-Ablauf, wie das Haus
+> Schritt für Schritt errichtet wird.

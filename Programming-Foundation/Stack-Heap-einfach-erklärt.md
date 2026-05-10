@@ -26,8 +26,8 @@ void Beispiel()
 ## 2. Heap – der flexible Haufen
 
 * **Wie eine Spielzeugkiste**: Dinge bleiben liegen, bis niemand sie mehr braucht.
-* Enthält **Objekte** (`class`), z. B. `string`, `List<int>`, eigene Klassen.
-* **Lebt länger**: Erst weg, wenn keine Referenz mehr zeigt → **Garbage Collector** räumt auf.
+* Enthält **Objekte** (`class`), z. B. `string`, `List<int>`, eigene Klassen.
+* **Lebt länger**: Erst weg, wenn keine Referenz mehr zeigt → **Garbage Collector** räumt auf.
 * Etwas **langsamer**: Allokation + spätes Aufräumen.
 
 ```csharp
@@ -42,12 +42,12 @@ void Beispiel()
 
 ## 3. Schneller Überblick
 
-| Eigenschaft | Stack | Heap |
-|-------------|-------|------|
-| Speichergrösse | Klein (≈ 1 MB pro Thread) | Gross (so viel wie RAM) |
-| Geschwindigkeit | Sehr schnell | Langsamer |
-| Aufräumen | Sofort beim Verlassen der Methode | Garbage Collector |
-| Typische Daten | Wertetypen, lokale Variablen | Objekte, grosse Daten |
+| Eigenschaft     | Stack                             | Heap                    |
+|-----------------|-----------------------------------|-------------------------|
+| Speichergrösse  | Klein (≈ 1 MB pro Thread)         | Gross (so viel wie RAM) |
+| Geschwindigkeit | Sehr schnell                      | Langsamer               |
+| Aufräumen       | Sofort beim Verlassen der Methode | Garbage Collector       |
+| Typische Daten  | Wertetypen, lokale Variablen      | Objekte, grosse Daten   |
 
 ---
 
@@ -55,7 +55,7 @@ void Beispiel()
 
 * **Vermeide unnötige Objekte** – viele kleine Heap‑Allokationen kosten Zeit.
 * **Achte auf Boxing**: `int` → `object` legt eine Kopie auf dem Heap an.
-* Nutze Tools wie Visual Studio **Diagnostic Tools** um Allokationen zu prüfen.
+* Nutze Tools wie Visual Studio **Diagnostic Tools** um Allokationen zu prüfen.
 
 ---
 

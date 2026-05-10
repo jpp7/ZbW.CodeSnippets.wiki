@@ -1,6 +1,7 @@
 # 🌳 Huffman Tree – Datenkompression
 
-Ein **Huffman-Tree** (Huffman-Baum) ist ein binärer Baum, der zur **verlustfreien Kompression** von Daten verwendet wird. Das Prinzip: Häufig vorkommende Zeichen erhalten **kürzere Binärcodes**, seltene **längere**.
+Ein **Huffman-Tree** (Huffman-Baum) ist ein binärer Baum, der zur **verlustfreien Kompression** von Daten verwendet
+wird. Das Prinzip: Häufig vorkommende Zeichen erhalten **kürzere Binärcodes**, seltene **längere**.
 
 ---
 
@@ -25,11 +26,13 @@ Ein **Huffman-Tree** (Huffman-Baum) ist ein binärer Baum, der zur **verlustfrei
 
 Text: `ABBC`  
 Häufigkeit:
+
 - A: 1
 - B: 2
 - C: 1
 
 Baum:
+
 ```
        (4)
       /   \
@@ -39,6 +42,7 @@ Baum:
 ```
 
 Resultierende Codes:
+
 - A: `00`
 - C: `01`
 - B: `1`

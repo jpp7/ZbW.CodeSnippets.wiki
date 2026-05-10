@@ -3,8 +3,10 @@
 ## 1 | Grundidee
 
 1. **Action‑Delegat**: `Action<T1, T2>` beschreibt eine Methode, die zwei Parameter entgegennimmt und `void` zurückgibt.
-2. **Optional (`?`)**: Der Parameter darf `null` sein; mit `?.Invoke` wird nur aufgerufen, wenn tatsächlich ein Delegate vorhanden ist.
-3. **Einsatz**: Übergibst du eine Methode oder Lambda an `step`, kann sich dein Sortier‑Algorithmus bei jedem Zwischenschritt melden – perfekt zum Debuggen oder Visualisieren.
+2. **Optional (`?`)**: Der Parameter darf `null` sein; mit `?.Invoke` wird nur aufgerufen, wenn tatsächlich ein Delegate
+   vorhanden ist.
+3. **Einsatz**: Übergibst du eine Methode oder Lambda an `step`, kann sich dein Sortier‑Algorithmus bei jedem
+   Zwischenschritt melden – perfekt zum Debuggen oder Visualisieren.
 
 ---
 
@@ -62,23 +64,24 @@ Fertig sortiert: 1, 2, 3, 4, 5
 
 ## 4 | Eleganz & Vorteile
 
-| Vorteil            | Erklärung                                                                 |
-|--------------------|---------------------------------------------------------------------------|
-| **Lose Kopplung**  | `Sort` kennt keine UI‑ oder Logging‑Klasse.                               |
-| **Wiederverwendbar** | Gleiche Methode für Debug‑Ausgaben, GUI‑Animationen oder komplett lautlos.|
-| **Kein Overhead**  | Ist `step` `null`, kostet `step?.Invoke` praktisch nichts.                |
+| Vorteil              | Erklärung                                                                  |
+|----------------------|----------------------------------------------------------------------------|
+| **Lose Kopplung**    | `Sort` kennt keine UI‑ oder Logging‑Klasse.                                |
+| **Wiederverwendbar** | Gleiche Methode für Debug‑Ausgaben, GUI‑Animationen oder komplett lautlos. |
+| **Kein Overhead**    | Ist `step` `null`, kostet `step?.Invoke` praktisch nichts.                 |
 
 ---
 
 ## 5 | Delegaten‑Crashkurs
 
-| Typ                   | Zweck                                      |
-|-----------------------|--------------------------------------------|
-| `Action<…>`           | Führt Code aus, **liefert nichts zurück**. |
-| `Func<…, TResult>`    | Führt Code aus, **liefert einen Wert**.    |
-| `Predicate<T>`        | Kurzform für `Func<T, bool>`.              |
+| Typ                | Zweck                                      |
+|--------------------|--------------------------------------------|
+| `Action<…>`        | Führt Code aus, **liefert nichts zurück**. |
+| `Func<…, TResult>` | Führt Code aus, **liefert einen Wert**.    |
+| `Predicate<T>`     | Kurzform für `Func<T, bool>`.              |
 
-Alle drei sind generische Delegaten: Sie beschreiben nur die Signatur; du übergibst passende Methoden, Lambdas oder anonyme Methoden.
+Alle drei sind generische Delegaten: Sie beschreiben nur die Signatur; du übergibst passende Methoden, Lambdas oder
+anonyme Methoden.
 
 ---
 

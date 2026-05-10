@@ -15,9 +15,9 @@ Typische Einsatzgebiete sind Symbol‑Tabellen von Compilern, Caches oder Index�
 
 ## 2 | Von Schlüssel zu Index
 
-| Schritt               | Zweck                                                       |
-|-----------------------|-------------------------------------------------------------|
-| **Hashfunktion**      | Berechnet aus dem Schlüssel eine Ganzzahl (den *Hashcode*). |
+| Schritt              | Zweck                                                       |
+|----------------------|-------------------------------------------------------------|
+| **Hashfunktion**     | Berechnet aus dem Schlüssel eine Ganzzahl (den *Hashcode*). |
 | **Modularer Abbild** | `index =                                                    |hash| % ARRAY_LÄNGE` verteilt Hashcodes auf die Buckets. |
 
 ### 2.1 Eigenschaften einer guten Hashfunktion
